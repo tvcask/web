@@ -1,13 +1,13 @@
 "use client";
 
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Loading03Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { CheckmarkCircle02Icon, Loading03Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Poster } from "@/components/titles/poster";
-import { UpNextCard } from "@/components/titles/up-next-card";
+import { MARKED_EVENT, UpNextCard } from "@/components/titles/up-next-card";
 import { useCompleteFromLibrary, useLibrary } from "@/lib/query/library";
 import type { UserTitleWithTitle } from "@/lib/services/types";
 
@@ -143,7 +143,7 @@ function ShowList({
   onComplete: (id: string) => void;
 }) {
   const withNext = items.filter((item) => item.nextEpisode != null);
-  const upNext = withNext.slice(0, WATCH_NEXT_COUNT);
+  const [lead, ...alsoWatching] = withNext.slice(0, WATCH_NEXT_COUNT);
   const stale = withNext.slice(WATCH_NEXT_COUNT);
 
   const group = (groupItems: UserTitleWithTitle[]) => (
@@ -163,24 +163,56 @@ function ShowList({
 
   return (
     <div className="mx-auto max-w-2xl">
-      {upNext.length > 0 ? (
+      {lead ? (
         <>
-          <div className="mb-4 text-center">
-            <span className="section-pill">Watch next</span>
-          </div>
-          <div className="flex flex-col gap-3">{group(upNext)}</div>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div key={lead.id} layout exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+              <UpNextCard item={lead} returnTo={returnTo} onComplete={onComplete} hero />
+            </motion.div>
+          </AnimatePresence>
+          <CheckHint />
+        </>
+      ) : null}
+
+      {alsoWatching.length > 0 ? (
+        <>
+          <h2 className="display mb-3 mt-8 text-[24px] text-white">Also watching</h2>
+          <div className="flex flex-col gap-3">{group(alsoWatching)}</div>
         </>
       ) : null}
 
       {stale.length > 0 ? (
         <>
-          <div className="mb-4 mt-7 text-center">
-            <span className="section-pill">Haven&apos;t watched for a while</span>
-          </div>
+          <h2 className="display mb-3 mt-8 text-[24px] text-white">Haven&apos;t watched for a while</h2>
           <div className="flex flex-col gap-3">{group(stale)}</div>
         </>
       ) : null}
     </div>
+  );
+}
+
+const HINT_KEY = "tvcask_hint_check_seen";
+
+// The ring is the main action and has no label. Explain it once, until the
+// first episode is marked. Same key name as the iPhone app.
+function CheckHint() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (localStorage.getItem(HINT_KEY)) return;
+    setShow(true);
+    const dismiss = () => {
+      localStorage.setItem(HINT_KEY, "1");
+      setShow(false);
+    };
+    window.addEventListener(MARKED_EVENT, dismiss);
+    return () => window.removeEventListener(MARKED_EVENT, dismiss);
+  }, []);
+  if (!show) return null;
+  return (
+    <p className="mt-3 flex items-center gap-2 px-1 text-[14px] font-medium text-white/60">
+      <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-[18px] shrink-0" style={{ color: "var(--accent-text)" }} />
+      Finished an episode? Mark it with the circle.
+    </p>
   );
 }
 
