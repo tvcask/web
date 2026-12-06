@@ -17,6 +17,7 @@ vi.mock("@/lib/query/tracking", () => ({ useSetTracked: () => vi.fn() }));
 vi.mock("@/lib/query/titles", () => ({
   useTitleCast: () => ({ data: { status: "ready", items: [] } }),
 }));
+vi.mock("@/lib/query/lists", () => ({ useTitleLists: () => ({ data: [] }) }));
 vi.mock("@/components/lists/title-list-membership", () => ({
   TitleListMembership: () => null,
 }));
@@ -309,10 +310,11 @@ describe("large episode libraries", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Toggle S01E01 watched" }),
     );
-    fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
-    expect(screen.getByRole("button", { name: "Watching" })).toHaveClass(
-      "accent-fill",
-    );
+    // The status button names the status, and its menu has it selected.
+    fireEvent.click(screen.getByRole("button", { name: "Watching" }));
+    expect(
+      screen.getByRole("group", { name: "Status" }).querySelector("[aria-pressed=true]"),
+    ).toHaveTextContent("Watching");
   });
   it("moves to the next bounded page", () => {
     render(
