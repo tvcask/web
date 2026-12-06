@@ -11,13 +11,13 @@ export function Biography({ text }: { text: string }) {
 
   return (
     <>
-      <p className={`whitespace-pre-line text-[15px] leading-7 text-white/70 ${long && !expanded ? "line-clamp-6" : ""}`}>{text}</p>
+      <p className={`whitespace-pre-line text-body leading-7 text-white/70 ${long && !expanded ? "line-clamp-6" : ""}`}>{text}</p>
       {long ? (
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
           aria-expanded={expanded}
-          className="cask-focus mt-2 rounded-full text-[13px] font-bold text-[var(--accent-text)] transition hover:underline"
+          className="cask-focus mt-2 rounded-full text-meta font-bold text-[var(--accent-text)] transition hover:underline"
         >
           {expanded ? "Show less" : "Read more"}
         </button>

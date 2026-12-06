@@ -9,9 +9,9 @@ export function OwnerHeader({ owner }: { owner: PublicOwner }) {
       <div className="min-w-0 pt-0.5">
         <h1 className="display break-words text-2xl leading-tight text-white sm:text-3xl">{owner.name}</h1>
         <p className="mt-0.5 text-sm font-semibold text-white/40">@{owner.username}</p>
-        {owner.bio ? <p className="mt-3 break-words text-[15px] leading-6 text-white/70">{owner.bio}</p> : null}
+        {owner.bio ? <p className="mt-3 break-words text-body leading-6 text-white/70">{owner.bio}</p> : null}
         {links.length > 0 ? (
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-bold">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-meta font-bold">
             {links.map((link) => (
               <li key={link.href}>
                 {/* Written by a stranger: no referrer trust, and no SEO credit for spam. */}

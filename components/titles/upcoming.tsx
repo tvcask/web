@@ -53,13 +53,13 @@ export function Upcoming({ calendar }: { calendar: Calendar }) {
                     ) : null}
                   </div>
                   <div className="min-w-0 flex-1 py-3.5">
-                    <p className="truncate text-[16px] font-extrabold text-white">{episode.title?.title}</p>
-                    <p className="mt-1 text-[13px] font-medium text-white/50">
+                    <p className="truncate text-base font-extrabold text-white">{episode.title?.title}</p>
+                    <p className="mt-1 text-meta font-medium text-white/50">
                       S{episode.seasonNumber} · E{episode.episodeNumber}
                     </p>
                   </div>
                   {episode.airDate ? (
-                    <span className="whitespace-nowrap text-[13px] font-bold text-white/55">{formatAirDate(episode.airDate)}</span>
+                    <span className="whitespace-nowrap text-meta font-bold text-white/55">{formatAirDate(episode.airDate)}</span>
                   ) : null}
                   <span className="text-lg text-white/25 transition group-hover:translate-x-0.5 group-hover:text-white/55" aria-hidden>›</span>
                 </Link>

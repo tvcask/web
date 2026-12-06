@@ -27,7 +27,7 @@ export default function NotificationsPage() {
         {unread > 0 ? (
           <button
             onClick={() => markAll.mutate()}
-            className="cask-focus text-[14px] font-extrabold"
+            className="cask-focus text-sm font-extrabold"
             style={{ color: "var(--accent-text)" }}
           >
             Read all
@@ -110,11 +110,11 @@ function Row({ item }: { item: NotificationItem }) {
       )}
 
       <span className="min-w-0 flex-1 py-3">
-        <span className={`block truncate text-[15.5px] font-extrabold ${unread ? "text-white" : "text-white/55"}`}>
+        <span className={`block truncate text-body font-extrabold ${unread ? "text-white" : "text-white/55"}`}>
           {item.title}
         </span>
-        {item.body ? <span className="mt-0.5 block text-[13px] text-white/50">{item.body}</span> : null}
-        <span className="mt-1 block text-[11.5px] text-white/35">{timeAgo(item.createdAt)}</span>
+        {item.body ? <span className="mt-0.5 block text-meta text-white/50">{item.body}</span> : null}
+        <span className="mt-1 block text-xxs text-white/35">{timeAgo(item.createdAt)}</span>
       </span>
 
       {unread ? <span className="size-2.5 shrink-0 rounded-full" style={{ background: "var(--accent)" }} /> : null}

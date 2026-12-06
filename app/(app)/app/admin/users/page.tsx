@@ -66,7 +66,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
       <div className="surface overflow-x-auto rounded-[16px]">
         <table className="w-full min-w-[820px] text-left text-sm">
-          <thead className="border-b border-white/[0.07] text-[11px] font-extrabold uppercase tracking-[0.12em] text-white/35">
+          <thead className="border-b border-white/[0.07] text-xxs font-extrabold uppercase tracking-[0.12em] text-white/35">
             <tr>
               <th className="px-5 py-4">User</th>
               <th className="px-4 py-4">Status</th>
@@ -116,7 +116,7 @@ function FilterRow({ label, items }: { label: string; items: { label: string; hr
 }
 
 function VerificationBadge({ verified }: { verified: boolean }) {
-  return <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${verified ? "bg-[rgba(224,169,96,0.12)] text-[color:var(--accent-text)]" : "bg-white/[0.06] text-white/45"}`}>{verified ? "Verified" : "Unverified"}</span>;
+  return <span className={`rounded-full px-2.5 py-1 text-xxs font-bold ${verified ? "bg-[rgba(224,169,96,0.12)] text-[color:var(--accent-text)]" : "bg-white/[0.06] text-white/45"}`}>{verified ? "Verified" : "Unverified"}</span>;
 }
 
 function filterHref(current: AdminUserFilters, changes: Partial<AdminUserFilters>) {

@@ -174,7 +174,7 @@ export default function TvTimeAlternativesPage() {
         </section>
 
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <Button asChild className="h-12 px-6 text-[15px]">
+          <Button asChild className="h-12 px-6 text-body">
             <Link href="/import-tv-time">See how the tvcask import works</Link>
           </Button>
         </div>

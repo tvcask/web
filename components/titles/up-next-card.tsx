@@ -82,11 +82,11 @@ export function UpNextCard({
 
       <div className="min-w-0 flex-1 py-3.5">
         <Link href={href} className="group flex max-w-full items-center gap-1">
-          <span className="truncate text-[16.5px] font-extrabold text-white">{item.title.title}</span>
+          <span className="truncate text-lg font-extrabold text-white">{item.title.title}</span>
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 shrink-0 text-white/35 transition group-hover:text-white/70" />
         </Link>
         <div className="mt-1.5 flex items-baseline gap-2">
-          <span className="flex items-baseline text-[15px] font-bold text-white/65">
+          <span className="flex items-baseline text-body font-bold text-white/65">
             S{pad(season)}&nbsp;|&nbsp;E
             <span className="relative inline-flex overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>

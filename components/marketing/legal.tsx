@@ -42,7 +42,7 @@ export async function LegalPage({
         </p>
         <h1 className="display mt-3 text-3xl leading-tight text-white sm:text-4xl">{title}</h1>
         <p className="mt-3 text-sm font-semibold text-white/40">Last updated {updated}</p>
-        <p className="mt-6 text-[15px] leading-7 text-white/60">{intro}</p>
+        <p className="mt-6 text-body leading-7 text-white/60">{intro}</p>
         <div className="mt-10 space-y-10">{children}</div>
       </main>
       <footer className="border-t border-white/[0.06]">
@@ -61,7 +61,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
   return (
     <section>
       <h2 className="text-lg font-bold text-white">{title}</h2>
-      <div className="mt-3 space-y-4 text-[15px] leading-7 text-white/65">{children}</div>
+      <div className="mt-3 space-y-4 text-body leading-7 text-white/65">{children}</div>
     </section>
   );
 }

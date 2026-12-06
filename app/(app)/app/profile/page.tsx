@@ -155,7 +155,7 @@ function ListsSection({ lists, total }: { lists: UserListDetail[]; total: number
     <section>
       <div className="mb-3 flex items-center gap-2">
         <h2 className="display text-lg text-white">Lists</h2>
-        <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] font-bold text-white/45">{total}</span>
+        <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">{total}</span>
         <Link
           href="/app/lists/new"
           className="ml-auto grid size-8 place-items-center rounded-full border border-white/12 text-white/70 transition hover:bg-white/5 hover:text-white"

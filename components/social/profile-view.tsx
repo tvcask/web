@@ -119,7 +119,7 @@ export function ProfileView({ profile: initial, preview = false }: { profile: Us
         <section>
           <div className="mb-3 flex items-center gap-2">
             <h2 className="display text-lg text-white">Lists</h2>
-            <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] font-bold text-white/45">
+            <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">
               {lists.length}
             </span>
           </div>

@@ -173,7 +173,7 @@ export default function ImportTvTimePage() {
               or a TV Time Out export before then, you can still import it here.
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild className="h-12 px-6 text-[15px]">
+              <Button asChild className="h-12 px-6 text-body">
                 <Link href="/signup?returnTo=%2Fapp%2Fimport">
                   Import your export <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" />
                 </Link>
@@ -181,7 +181,7 @@ export default function ImportTvTimePage() {
               <Button
                 asChild
                 variant="secondary"
-                className="h-12 px-6 text-[15px]"
+                className="h-12 px-6 text-body"
               >
                 <Link href="/signup">Just start tracking</Link>
               </Button>
@@ -191,7 +191,7 @@ export default function ImportTvTimePage() {
                 (item) => (
                   <span
                     key={item}
-                    className="whitespace-nowrap rounded-full bg-white/5 px-3 py-1 text-[13px] font-semibold text-white/60"
+                    className="whitespace-nowrap rounded-full bg-white/5 px-3 py-1 text-meta font-semibold text-white/60"
                   >
                     {item}
                   </span>

@@ -33,7 +33,7 @@ export async function FollowPage({ handle, side }: { handle: string; side: Follo
           <h1 className="display truncate text-xl text-white">
             {side === "followers" ? "Followers" : "Following"}
           </h1>
-          <p className="truncate text-[13px] font-semibold text-white/45">
+          <p className="truncate text-meta font-semibold text-white/45">
             @{profile.username} · {total.toLocaleString()}
           </p>
         </div>

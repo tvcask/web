@@ -201,8 +201,8 @@ function MovieRow({
         <Poster src={item.title.posterUrl} title={item.title.title} className="h-full rounded-none" />
       </Link>
       <Link href={href} className="min-w-0 flex-1 py-3.5">
-        <p className="truncate text-[16px] font-extrabold text-white">{item.title.title}</p>
-        <p className="mt-0.5 text-[13px] font-medium text-white/50">{item.title.year ?? "Movie"}</p>
+        <p className="truncate text-base font-extrabold text-white">{item.title.title}</p>
+        <p className="mt-0.5 text-meta font-medium text-white/50">{item.title.year ?? "Movie"}</p>
       </Link>
       {item.status === "completed" ? (
         <span className="grid size-8 shrink-0 place-items-center rounded-full" style={{ background: "var(--accent)", color: "var(--on-accent)" }}>

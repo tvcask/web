@@ -33,7 +33,7 @@ export function AppTopNav({ user }: { user: { name?: string | null; email?: stri
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-[13.5px] font-bold transition",
+                  "rounded-full px-4 py-2 text-sm font-bold transition",
                   active ? "accent-fill" : "text-white/70 hover:text-white"
                 )}
               >

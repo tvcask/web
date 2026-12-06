@@ -63,7 +63,7 @@ export function NotificationsBell() {
         <HugeiconsIcon icon={Notification02Icon} className="size-5" strokeWidth={2} />
         {unread > 0 ? (
           <span
-            className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[10px] font-extrabold"
+            className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-xxs font-extrabold"
             style={{ background: "var(--accent)", color: "var(--on-accent)" }}
           >
             {unread > 9 ? "9+" : unread}
@@ -77,7 +77,7 @@ export function NotificationsBell() {
           className="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#131316] shadow-2xl shadow-black/60"
         >
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
-            <p className="display text-[16px] text-white">Notifications</p>
+            <p className="display text-base text-white">Notifications</p>
             {unread > 0 ? <span className="text-xs font-bold text-white/40">{unread} unread</span> : null}
           </div>
           <div className="max-h-[min(28rem,70vh)] overflow-y-auto p-2">
@@ -110,7 +110,7 @@ export function NotificationsBell() {
                   <span className="min-w-0 flex-1">
                     <span className={`block truncate text-sm font-bold ${item.readAt ? "text-white/55" : "text-white"}`}>{item.title}</span>
                     {item.body ? <span className="mt-0.5 block truncate text-xs text-white/40">{item.body}</span> : null}
-                    <span className="mt-1 block text-[11px] text-white/30">{timeAgo(item.createdAt)}</span>
+                    <span className="mt-1 block text-xxs text-white/30">{timeAgo(item.createdAt)}</span>
                   </span>
                   {!item.readAt ? <span className="size-2 shrink-0 rounded-full bg-[var(--accent)]" /> : null}
                 </Link>

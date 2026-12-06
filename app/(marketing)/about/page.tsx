@@ -70,7 +70,7 @@ export default async function AboutPage() {
               Watch history should not vanish because an app does.
             </h1>
 
-            <div className="mt-7 space-y-5 text-base leading-8 text-white/64 sm:mt-8 sm:text-[17px]">
+            <div className="mt-7 space-y-5 text-base leading-8 text-white/64 sm:mt-8 sm:text-lg">
               <p>
                 I am a solo developer, and I used TV Time too. After the
                 announcement that TV Time would end on July 15, 2026, I built tvcask
@@ -104,7 +104,7 @@ export default async function AboutPage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={isAuthenticated ? "/app/shows" : "/signup"}
-                className="inline-flex h-12 items-center justify-center rounded-full px-6 text-[15px] font-bold"
+                className="inline-flex h-12 items-center justify-center rounded-full px-6 text-body font-bold"
                 style={{
                   background: "var(--accent)",
                   color: "var(--on-accent)",

@@ -174,7 +174,7 @@ export function EpisodeDetailClient({
             <button type="button" onClick={() => setRevealed(episode.id)} className="mt-3 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-extrabold text-[var(--on-accent)]">Reveal details</button>
           </div>
         ) : (
-          <p className="mt-3 text-[15px] leading-7 text-white/65">{episode.overview?.trim() || "No synopsis is available yet."}</p>
+          <p className="mt-3 text-body leading-7 text-white/65">{episode.overview?.trim() || "No synopsis is available yet."}</p>
         )}
         {!hideFutureDetails && episode.metadataSource === "tvdb" ? (
           <a href={title.episodeMetadataUrl || "https://thetvdb.com"} target="_blank" rel="noreferrer" className="mt-7 inline-block text-xs font-bold text-[var(--accent-text)]">

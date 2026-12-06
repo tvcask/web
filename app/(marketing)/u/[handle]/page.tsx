@@ -58,7 +58,7 @@ export default async function PublicProfilePage({ params }: Params) {
                   ))}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[15px] font-bold text-white">{list.name}</p>
+                  <p className="truncate text-body font-bold text-white">{list.name}</p>
                   <p className="mt-0.5 text-xs font-semibold text-white/40">
                     {list.itemCount.toLocaleString()} {list.itemCount === 1 ? "title" : "titles"}
                   </p>

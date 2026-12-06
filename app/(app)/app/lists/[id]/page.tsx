@@ -66,7 +66,7 @@ export default async function ListPage({
             </label>
             {saved ? <p className="mt-4 text-sm font-semibold text-[#A7D28D]">Saved.</p> : null}
             <div className="mt-5">
-              <SubmitButton pendingLabel="Saving..." className="accent-fill h-10 rounded-full px-5 text-[13.5px] font-bold">
+              <SubmitButton pendingLabel="Saving..." className="accent-fill h-10 rounded-full px-5 text-sm font-bold">
                 Save changes
               </SubmitButton>
             </div>
