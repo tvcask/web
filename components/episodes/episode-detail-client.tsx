@@ -115,7 +115,7 @@ export function EpisodeDetailClient({
       <DetailDrawerTitle>{hideFutureDetails ? title.title : episode.name || title.title}</DetailDrawerTitle>
       <div className="relative h-[220px] w-full overflow-hidden bg-white/[0.04] sm:h-[280px]">
         {!hideFutureDetails && episode.stillUrl ? (
-          <Image src={episode.stillUrl} alt="" fill sizes="(max-width: 640px) 100vw, 720px" className="object-cover object-[center_30%]" priority />
+          <Image src={episode.stillUrl} alt="" fill sizes="(max-width: 640px) 60vw, 720px" className="object-cover object-[center_30%]" priority />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-black/20" />
       </div>
@@ -129,7 +129,7 @@ export function EpisodeDetailClient({
           </button>
         ) : (
           <Link href={showHref} replace={mode === "app"} className="group mx-auto -mt-4 mb-5 flex max-w-[90%] items-center justify-center gap-2 rounded-full bg-[#0a0a0c] px-3 py-2 ring-1 ring-white/10">
-            <Poster src={title.posterUrl} title={title.title} className="h-10 w-7 rounded-[5px]" />
+            <Poster src={title.posterUrl} title={title.title} className="h-10 w-7 rounded-[5px]" sizes="28px" />
             <span className="truncate text-sm font-bold text-white/65 transition group-hover:text-white">{title.title}</span>
             <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 text-white/35" />
           </Link>

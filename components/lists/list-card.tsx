@@ -20,7 +20,7 @@ export function ListCard({ list }: { list: UserListDetail }) {
         <div className="mt-3 flex -space-x-3">
           {list.items.slice(0, 5).map((item) => (
             <div key={item.id} className="w-[46px] overflow-hidden rounded-[8px] ring-2 ring-[#11100e]">
-              <Poster src={item.title.posterUrl} title={item.title.title} className="rounded-[8px]" />
+              <Poster src={item.title.posterUrl} title={item.title.title} className="rounded-[8px]" sizes="46px" />
             </div>
           ))}
         </div>

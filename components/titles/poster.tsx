@@ -7,7 +7,27 @@ import { cn } from "@/lib/utils";
 const FALLBACK_BACKGROUND =
   "radial-gradient(circle at 82% 12%, rgba(202,154,101,0.34), transparent 42%), linear-gradient(150deg, #211b15 0%, #171412 55%, #0d0c0b 100%)";
 
-export function Poster({ src, title, alt = "", className }: { src?: string | null; title: string; alt?: string; className?: string }) {
+// The default fits grids. Pass `sizes` wherever the poster is drawn at a fixed
+// width, so the image loader can fetch a smaller TMDB file. Phones claim 25vw
+// for a third-width poster on purpose: that caps 3x screens at a w300 file
+// (38 KB) instead of w500 (89 KB), still over 2x density.
+const GRID_SIZES = "(max-width: 640px) 25vw, (max-width: 1280px) 20vw, 160px";
+
+export function Poster({
+  src,
+  title,
+  alt = "",
+  className,
+  sizes = GRID_SIZES,
+  priority = false
+}: {
+  src?: string | null;
+  title: string;
+  alt?: string;
+  className?: string;
+  sizes?: string;
+  priority?: boolean;
+}) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const showImage = Boolean(src && src !== failedSrc);
 
@@ -18,7 +38,8 @@ export function Poster({ src, title, alt = "", className }: { src?: string | nul
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 33vw, (max-width: 1280px) 20vw, 160px"
+          sizes={sizes}
+          priority={priority}
           className="object-cover"
           onError={() => setFailedSrc(src)}
         />

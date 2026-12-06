@@ -57,7 +57,7 @@ export function TitleRail({
             href={`/app/titles/${item.id}?returnTo=${encodeURIComponent(returnTo)}`}
             className="lift w-[100px] shrink-0 overflow-hidden rounded-[12px]"
           >
-            <Poster src={item.posterUrl} title={item.title} className="rounded-[12px]" />
+            <Poster src={item.posterUrl} title={item.title} className="rounded-[12px]" sizes="100px" />
           </Link>
         ))}
       </div>

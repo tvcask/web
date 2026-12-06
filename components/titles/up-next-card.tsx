@@ -99,7 +99,7 @@ export function UpNextCard({
             src={item.title.backdropUrl}
             alt=""
             fill
-            sizes={hero ? "(max-width: 700px) 100vw, 672px" : "150px"}
+            sizes={hero ? "(max-width: 640px) 60vw, 672px" : "150px"}
             priority={hero}
             className={hero ? "object-cover transition-transform duration-500 group-hover:scale-[1.02]" : "object-cover"}
           />

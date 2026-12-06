@@ -5,7 +5,7 @@ import { Poster } from "@/components/titles/poster";
 import { SearchBox } from "@/components/titles/search-box";
 import { FeedList } from "@/components/social/feed-list";
 import { FeaturedCarousel, FriendsRail, GenreChips, pickFeatured, SectionHeader } from "@/components/titles/explore-sections";
-import { getDiscover, getLibrary, searchTitles, type DiscoverSection } from "@/lib/data";
+import { getDiscover, getTrackedIds, searchTitles, type DiscoverSection } from "@/lib/data";
 import { getFeed, type FeedItem } from "@/lib/social";
 
 // Discover returns the big rails first (trending, popular), then genre and
@@ -29,13 +29,12 @@ export default async function ExplorePage({
 
   // Only the mode being rendered pays for its data. A search fetches neither
   // the rails nor the feed. ?tab=feed is the full feed behind "From friends".
-  const [results, sections, library, feed] = await Promise.all([
+  const [results, sections, trackedTitleIds, feed] = await Promise.all([
     query ? searchTitles(query) : Promise.resolve([]),
     query || following ? Promise.resolve([]) : getDiscover(),
-    getLibrary({ limit: 100 }),
+    getTrackedIds(),
     query ? Promise.resolve({ items: [] }) : getFeed()
   ]);
-  const trackedTitleIds = library.map((item) => item.titleId);
 
   return (
     <div className="mx-auto max-w-[1300px]">

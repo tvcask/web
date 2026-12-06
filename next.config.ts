@@ -3,10 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "image.tmdb.org" }],
-    // TMDB already serves appropriately sized, cacheable artwork (w92-w1280).
-    // Loading it directly avoids making availability and cost depend on the
-    // Vercel image optimizer quota.
-    unoptimized: true
+    // TMDB already serves sized, cacheable artwork (w92 to w1280). Loading it
+    // directly keeps availability and cost off the Vercel image optimizer
+    // quota. The loader picks which TMDB width to load.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    // srcset steps are TMDB's own widths, so the width the browser picks is
+    // the file it gets. Next's defaults (640, 750, 828...) rounded a 444px
+    // need up to 640, which the loader then had to serve as w780.
+    imageSizes: [92, 154, 185, 300, 342, 500],
+    deviceSizes: [780, 1280]
   },
   experimental: {
     serverActions: {
