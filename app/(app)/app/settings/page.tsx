@@ -1,18 +1,17 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowDown01Icon, ArrowLeft01Icon, ArrowRight01Icon, FileUploadIcon } from '@hugeicons/core-free-icons';
+import { ArrowDown01Icon, ArrowLeft01Icon, ArrowRight01Icon, FileUploadIcon, Tick02Icon } from '@hugeicons/core-free-icons';
 import Link from "next/link";
 import {
   changePasswordAction,
   deleteAccountAction,
   logoutEverywhereAction,
-  resendVerificationAction,
-  updateWatchRegionAction
+  resendVerificationAction
 } from "@/app/actions";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getCatalogStatus, getSettings } from "@/lib/data";
-import { WATCH_REGIONS } from "@/lib/regions";
 import { NotificationToggles } from "@/components/settings/notification-toggles";
 import { PrivacyToggle } from "@/components/settings/privacy-toggle";
+import { RegionSelect } from "@/components/settings/region-select";
 import { ConfirmButton } from "@/components/ui/confirm-button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -39,30 +38,25 @@ export default async function SettingsPage({
       <Section title="AI assistants"><div className="surface overflow-hidden rounded-[14px]"><SettingsLink href="/app/settings/ai" label="AI connections" /></div></Section>
       <Section title="Account">
         <div className="surface overflow-hidden rounded-[14px]">
-          <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3.5">
-            <span className="truncate text-sm font-semibold text-white">{user?.email ?? "—"}</span>
+          {/* The address wraps rather than truncates: it's the one thing here you
+              might need to read in full. */}
+          <div className="border-b border-white/[0.06] px-4 py-3.5">
+            <p className="break-all text-sm font-semibold text-white">{user?.email ?? "—"}</p>
             {user?.emailVerified ? (
-              <span className="shrink-0 rounded-full px-2.5 py-1 text-xxs font-bold" style={{ background: "rgba(224,169,96,0.12)", color: "var(--accent-text)" }}>
-                Verified
-              </span>
+              <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)]">
+                <HugeiconsIcon icon={Tick02Icon} className="size-3.5" strokeWidth={2.5} /> Verified
+              </p>
+            ) : verify === "sent" ? (
+              <p className="mt-1 text-xs font-semibold text-[var(--accent-text)]">Link sent. Check your inbox.</p>
             ) : (
-              <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xxs font-bold text-white/50">Unverified</span>
+              <form action={resendVerificationAction} className="mt-1 text-xs text-white/45">
+                Not verified ·{" "}
+                <SubmitButton pendingLabel="Sending…" className="cask-focus rounded font-bold text-[var(--accent-text)] hover:underline">
+                  Resend link
+                </SubmitButton>
+              </form>
             )}
           </div>
-          {!user?.emailVerified ? (
-            <form action={resendVerificationAction} className="border-b border-white/[0.06] px-4 pb-3.5">
-              {verify === "sent" ? (
-                <Note tone="ok">Verification email sent. Check your inbox.</Note>
-              ) : (
-                <SubmitButton
-                  pendingLabel="Sending…"
-                  className="h-10 rounded-full border border-white/12 px-5 text-sm font-bold text-white hover:bg-white/5"
-                >
-                  Resend verification email
-                </SubmitButton>
-              )}
-            </form>
-          ) : null}
           <SettingsLink href="/app/profile/edit" label="Edit profile" />
           <details className="group border-t border-white/[0.06]">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 transition hover:bg-white/[0.025]">
@@ -103,30 +97,7 @@ export default async function SettingsPage({
 
       {/* Preferences */}
       <Section title="Preferences">
-        <form action={updateWatchRegionAction} className="surface rounded-[14px] p-4">
-          <label htmlFor="watchRegion" className="text-sm font-bold text-white">Watch region</label>
-          <p className="mt-1 text-xs leading-5 text-white/45">Controls which streaming services appear on title pages.</p>
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-            <div className="relative min-w-0 flex-1">
-              <select
-                id="watchRegion"
-                name="watchRegion"
-                defaultValue={settings.watchRegion || "US"}
-                className="h-11 w-full appearance-none rounded-[10px] border border-white/10 bg-[#151518] px-3 pr-10 text-sm font-semibold text-white outline-none transition focus:border-white/20"
-              >
-                {WATCH_REGIONS.map((region) => (
-                  <option key={region.code} value={region.code}>{region.flag} {region.name}</option>
-                ))}
-              </select>
-              <HugeiconsIcon icon={ArrowDown01Icon} className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white/45" />
-            </div>
-            <SubmitButton pendingLabel="Saving…" className="h-11 rounded-full border border-white/12 px-5 text-sm font-bold text-white hover:bg-white/5 sm:shrink-0">
-              Save
-            </SubmitButton>
-          </div>
-          {saved === "region" ? <Note tone="ok">Watch region updated.</Note> : null}
-          {error === "region" ? <Note tone="err">Could not update watch region.</Note> : null}
-        </form>
+        <RegionSelect initial={settings.watchRegion || "US"} />
       </Section>
 
       {/* Privacy sits above notifications: whether people can find you at all
