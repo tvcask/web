@@ -114,7 +114,7 @@ export function SearchBox({
                     className="flex w-full items-center gap-3 px-3 py-2 text-left transition hover:bg-white/[0.05]"
                   >
                     <div className="relative h-[54px] w-[38px] shrink-0 overflow-hidden rounded-[6px] bg-white/5">
-                      <Poster src={t.posterUrl} title={t.title} className="h-full rounded-[6px] p-1" />
+                      <Poster src={t.posterUrl} title={t.title} className="h-full rounded-[6px] p-1" sizes="40px" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-white">{t.title}</p>

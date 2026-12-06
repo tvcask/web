@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight01Icon, FavouriteIcon, PlusSignIcon, Settings01Icon, UserAdd01Icon, ViewIcon } from '@hugeicons/core-free-icons';
+import { ArrowRight01Icon, PlusSignIcon, Settings01Icon, UserAdd01Icon, ViewIcon } from '@hugeicons/core-free-icons';
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { TitleRail } from "@/components/titles/title-rail";
@@ -9,24 +9,24 @@ import { enablePublicPageAction } from "@/app/actions";
 import { publicPagePath } from "@/lib/public-page-paths";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ProfileHero, heroActionClass, heroControlClass } from "@/components/social/profile-hero";
-import { getBadges, getLibrary, getLibraryPage, getList, getLists, getSettings, getStats, type UserListDetail } from "@/lib/data";
+import { Suspense } from "react";
+import { getBadges, getLibrary, getLibraryPage, getList, getLists, getSettings, getStats, type UserList, type UserListDetail } from "@/lib/data";
 import { duration } from "@/lib/dates";
 
 export default async function ProfilePage() {
-  // Fetch shows and movies separately so neither type is starved by a shared
-  // page cap, and pull favorites directly instead of filtering a capped list.
-  const [user, stats, badges, showsPage, moviesPage, favorites, lists] = await Promise.all([
+  // One round of requests. Shows and movies are only counted here (the tiles),
+  // so a one-row page is enough to read each total.
+  const [user, stats, badges, showsPage, moviesPage, favorites, lists, settings] = await Promise.all([
     getCurrentUser(),
     getStats(),
     getBadges(),
-    getLibraryPage({ type: "show", limit: 40 }),
-    getLibraryPage({ type: "movie", limit: 40 }),
+    getLibraryPage({ type: "show", limit: 1 }),
+    getLibraryPage({ type: "movie", limit: 1 }),
     getLibrary({ favorite: true, limit: 40 }),
-    getLists()
+    getLists(),
+    getSettings()
   ]);
-  const listDetails = (await Promise.all(lists.slice(0, 6).map((list) => getList(list.id)))).filter(Boolean) as UserListDetail[];
 
-  const settings = await getSettings();
   const shareBlocker: ShareBlocker | undefined = settings.privateProfile
     ? {
         title: "Your profile is private",
@@ -144,7 +144,11 @@ export default async function ProfilePage() {
       {favMovies.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite movies" heart href="/app/library?type=movie&favorite=true" items={favMovies.map((i) => i.title)} />
       ) : null}
-      <ListsSection lists={listDetails} total={lists.length} />
+      {/* List cards need each list's posters, one request per list. Streamed,
+          so they never hold up the rest of the profile. */}
+      <Suspense fallback={<ListsSkeleton count={Math.min(lists.length, 6)} />}>
+        <ListsSection lists={lists} />
+      </Suspense>
 
       {!hasLibrary ? (
         <div className="surface rounded-[16px] p-8">
@@ -174,7 +178,22 @@ function LibraryTile({ label, count, href }: { label: string; count: number; hre
   );
 }
 
-function ListsSection({ lists, total }: { lists: UserListDetail[]; total: number }) {
+function ListsSkeleton({ count }: { count: number }) {
+  return (
+    <section>
+      <div className="mb-3 h-7 w-24 rounded-md bg-white/[0.05]" />
+      <div className="grid gap-3 md:grid-cols-2">
+        {Array.from({ length: Math.max(count, 1) }).map((_, i) => (
+          <div key={i} className="surface h-[118px] animate-pulse rounded-[14px]" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+async function ListsSection({ lists: all }: { lists: UserList[] }) {
+  const total = all.length;
+  const lists = (await Promise.all(all.slice(0, 6).map((list) => getList(list.id)))).filter(Boolean) as UserListDetail[];
   return (
     <section>
       <div className="mb-3 flex items-center gap-2">

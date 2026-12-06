@@ -96,7 +96,7 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
         <section className="mt-4 overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0a0a0c]">
           <div className="relative h-[170px] w-full bg-white/5 sm:h-[250px]">
             {detail.backdropUrl ? (
-              <Image src={detail.backdropUrl} alt="" fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover object-[center_25%]" priority />
+              <Image src={detail.backdropUrl} alt="" fill sizes="(max-width: 640px) 60vw, (max-width: 896px) 100vw, 896px" className="object-cover object-[center_25%]" priority />
             ) : null}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/25 to-transparent" />
           </div>
@@ -104,7 +104,7 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
           <div className="relative px-5 pb-6 sm:px-7 sm:pb-7">
             <div className="-mt-16 flex items-end gap-4 sm:-mt-24 sm:gap-6">
               <div className="w-[96px] shrink-0 overflow-hidden rounded-[12px] shadow-xl shadow-black/40 ring-1 ring-white/10 sm:w-[148px]">
-                <Poster src={detail.posterUrl} title={detail.title} alt={`${detail.title} poster`} className="rounded-[12px]" />
+                <Poster src={detail.posterUrl} title={detail.title} alt={`${detail.title} poster`} className="rounded-[12px]" sizes="(min-width: 640px) 148px, 96px" priority />
               </div>
               <div className="min-w-0 pb-0.5">
                 <h1 className="display break-words text-2xl leading-[1.08] text-white sm:text-[38px]">{detail.title}</h1>
@@ -216,7 +216,7 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
             <div className="nos mt-3 flex gap-3 overflow-x-auto pb-2">
               {related.slice(0, 12).map((item) => (
                 <Link key={item.id} href={publicTitlePath(item)} className="lift w-[116px] shrink-0">
-                  <Poster src={item.posterUrl} title={item.title} alt={`${item.title} poster`} className="rounded-[12px]" />
+                  <Poster src={item.posterUrl} title={item.title} alt={`${item.title} poster`} className="rounded-[12px]" sizes="116px" />
                   <p className="mt-2 truncate text-meta font-bold text-white/85">{item.title}</p>
                   {item.year ? <p className="mt-0.5 text-xs text-white/40">{item.year}</p> : null}
                 </Link>

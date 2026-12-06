@@ -230,7 +230,7 @@ function MovieRow({
   return (
     <div className="flex items-center gap-4 overflow-hidden rounded-[20px] bg-white/5 pr-4">
       <Link href={href} className="w-[64px] shrink-0 self-stretch overflow-hidden">
-        <Poster src={item.title.posterUrl} title={item.title.title} className="h-full rounded-none" />
+        <Poster src={item.title.posterUrl} title={item.title.title} className="h-full rounded-none" sizes="64px" />
       </Link>
       <Link href={href} className="min-w-0 flex-1 py-3.5">
         <p className="truncate text-base font-extrabold text-white">{item.title.title}</p>

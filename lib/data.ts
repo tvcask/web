@@ -129,6 +129,13 @@ export async function getLibrary(q: LibraryQuery = {}): Promise<UserTitleWithTit
   return (await getLibraryPage(q)).items;
 }
 
+// Every title id in the library, however big it is. Use this to mark posters as
+// tracked. A capped library page undercounts heavy users and ships whole rows.
+export async function getTrackedIds(): Promise<string[]> {
+  const res = await api<{ ids: string[] }>("/v1/me/tracked-ids");
+  return res.ids ?? [];
+}
+
 export async function getLists(): Promise<UserList[]> {
   const res = await api<{ lists: UserList[] }>("/v1/me/lists");
   return res.lists ?? [];

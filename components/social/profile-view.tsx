@@ -143,7 +143,7 @@ export function ProfileView({ profile: initial, preview = false }: { profile: Us
                   <div className="mt-3 flex -space-x-3">
                     {(list.titles ?? []).map((title) => (
                       <div key={title.id} className="w-[46px] overflow-hidden rounded-[8px] ring-2 ring-[#11100e]">
-                        <Poster src={title.posterUrl} title={title.title} className="rounded-[8px]" />
+                        <Poster src={title.posterUrl} title={title.title} className="rounded-[8px]" sizes="46px" />
                       </div>
                     ))}
                   </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -53,7 +54,10 @@ export default async function PublicProfilePage({ params }: Params) {
           {backdrop.length > 0 ? (
             <div className="absolute -left-10 -top-10 flex h-[280px] -rotate-6 gap-2.5 opacity-50">
               {backdrop.map((title) => (
-                <img key={title.id} src={title.posterUrl ?? ""} alt="" className="h-full w-auto rounded-[12px] object-cover" />
+                <div key={title.id} className="relative aspect-[2/3] h-full shrink-0 overflow-hidden rounded-[12px]">
+                  {/* Faded and masked, so a small file is plenty. */}
+                  <Image src={title.posterUrl ?? ""} alt="" fill sizes="92px" className="object-cover" />
+                </div>
               ))}
             </div>
           ) : null}
@@ -124,8 +128,6 @@ export default async function PublicProfilePage({ params }: Params) {
                 className="cask-focus surface group block overflow-hidden rounded-[18px] transition duration-200 hover:-translate-y-0.5 hover:bg-white/[0.05] active:scale-[0.98] sm:rounded-[20px]"
               >
                 {/* A fan of the first posters reads as "a list" at a glance and
-                    previews what is in it. */}
-                {/* A fan of the first posters reads as "a list" at a glance and
                     previews what is in it. Three on phones, five on wider screens. */}
                 <PosterFan titles={list.titles.slice(0, 3)} className="flex h-[118px] sm:hidden" width={60} />
                 <PosterFan titles={list.titles.slice(0, 5)} className="hidden h-[150px] sm:flex" width={78} />
@@ -175,6 +177,7 @@ function PosterFan({
             <Poster
               src={title.posterUrl}
               title={title.title}
+              sizes={`${width}px`}
               className="rounded-[10px] shadow-[0_8px_24px_rgba(0,0,0,0.55)] ring-1 ring-black/40 transition-transform duration-300 group-hover:-translate-y-1.5"
             />
           </div>

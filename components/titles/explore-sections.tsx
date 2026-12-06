@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import Image from "next/image";
 import Link from "next/link";
 
 import { activityLabel } from "@/components/social/feed-card";
@@ -32,16 +33,26 @@ export function pickFeatured(trending: DiscoverSection[]): Featured[] {
 export function FeaturedCarousel({ items }: { items: Featured[] }) {
   return (
     <div className="nos -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8">
-      {items.map(({ title, label }) => (
+      {items.map(({ title, label }, i) => (
         <Link
           key={title.id}
           href={`/app/titles/${title.id}?returnTo=${encodeURIComponent("/app/explore")}`}
           className="cask-focus group relative aspect-[16/9] w-[86%] shrink-0 snap-start overflow-hidden rounded-[22px] bg-white/[0.04] ring-1 ring-white/[0.08] transition active:scale-[0.99] sm:w-[560px]"
         >
-          <img
+          {/* The cards sit side by side, so the browser fetches all five at
+              once and they split a phone connection. The first one is the
+              one people see: it goes first, the rest yield to it. */}
+          <Image
             src={title.backdropUrl ?? ""}
             alt=""
-            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            fill
+            // 60vw on phones caps the density near 2x: a w780 file for a
+            // 335px card. Three-times screens would otherwise pull w1280
+            // (2.4x the bytes) for no visible difference.
+            sizes="(max-width: 640px) 60vw, 560px"
+            priority={i === 0}
+            fetchPriority={i === 0 ? "high" : "low"}
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
@@ -129,7 +140,7 @@ export function FriendsRail({ items }: { items: FeedItem[] }) {
             >
               <div className="relative aspect-[16/9] overflow-hidden rounded-[16px] bg-white/[0.05] ring-1 ring-white/[0.06]">
                 {art ? (
-                  <img src={art} alt="" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  <Image src={art} alt="" fill sizes="(max-width: 640px) 180px, 260px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 ) : null}
               </div>
               <p className="mt-2.5 truncate text-body font-extrabold text-white">{title.title}</p>

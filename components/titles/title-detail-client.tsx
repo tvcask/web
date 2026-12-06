@@ -369,14 +369,14 @@ export function TitleDetailClient({
       <DetailDrawerTitle>{title.title}</DetailDrawerTitle>
       <div ref={hero} className="relative h-[280px] px-6 pt-6 sm:px-8">
         {title.backdropUrl ? (
-          <Image src={title.backdropUrl} alt="" fill sizes="(max-width: 640px) 100vw, 720px" className="object-cover" />
+          <Image src={title.backdropUrl} alt="" fill sizes="(max-width: 640px) 60vw, 720px" className="object-cover" priority />
         ) : (
           <div className="absolute inset-0" style={{ background: seededGradient(title.title) }} />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-[#0a0a0c]/75 to-[#0a0a0c]" />
         <div className="relative flex h-full items-end gap-4">
           <div className="relative h-[168px] w-[112px] shrink-0 overflow-hidden rounded-[14px] ring-1 ring-white/10">
-            <Poster src={title.posterUrl} title={title.title} className="h-full rounded-[14px]" />
+            <Poster src={title.posterUrl} title={title.title} className="h-full rounded-[14px]" sizes="112px" priority />
           </div>
           <div className="min-w-0 pb-1">
             <h1 className="display truncate text-3xl text-white sm:text-4xl">{title.title}</h1>
@@ -722,7 +722,7 @@ export function TitleDetailClient({
                   onClick={rememberView}
                   className="lift w-[112px] shrink-0"
                 >
-                  <Poster src={item.posterUrl} title={item.title} className="rounded-[12px]" />
+                  <Poster src={item.posterUrl} title={item.title} className="rounded-[12px]" sizes="112px" />
                   <p className="mt-2 truncate text-xs font-bold text-white/85">{item.title}</p>
                 </Link>
               ))}
