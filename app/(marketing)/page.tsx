@@ -32,7 +32,7 @@ export default function HomePage() {
             <h1 className="display mt-4 text-4xl leading-[1.05] sm:text-5xl md:text-[58px] xl:text-[64px]">
               Your watch history, kept.
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-white/55">
+            <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-white/55">
               Track every show and movie, see what airs next, and pick up exactly where you left off.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -65,7 +65,7 @@ export default function HomePage() {
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {worksToday.map((item) => (
-              <div key={item} className="flex items-center gap-3 text-sm font-semibold text-white/62">
+              <div key={item} className="flex items-center gap-3 text-sm font-semibold text-white/60">
                 <HugeiconsIcon icon={Tick02Icon} className="size-4 shrink-0 text-emerald-300" />
                 <span>{item}</span>
               </div>

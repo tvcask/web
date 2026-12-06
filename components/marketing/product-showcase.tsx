@@ -180,7 +180,7 @@ export function MobileAppSection() {
             <h2 className="display mt-2 max-w-xl text-2xl leading-tight text-white md:text-3xl">
               tvcask for iPhone is out.
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-white/52">
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/55">
               Same account, same library. Mark episodes on the couch, see what
               airs this week, and browse the catalog from your phone.
             </p>
@@ -189,7 +189,7 @@ export function MobileAppSection() {
               {iosHighlights.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 text-sm font-semibold text-white/62"
+                  className="flex items-center gap-3 text-sm font-semibold text-white/60"
                 >
                   <HugeiconsIcon
                     icon={Tick02Icon}

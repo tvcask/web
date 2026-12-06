@@ -129,7 +129,7 @@ export default async function AiPage() {
       <MarketingHeader />
       <main className="mx-auto w-full max-w-3xl px-5 pb-16 pt-10 sm:pt-14">
         <h1 className="display text-4xl leading-[1.05] text-white sm:text-5xl">Connect tvcask to ChatGPT</h1>
-        <p className="mt-4 max-w-xl text-lg leading-8 text-white/60">
+        <p className="mt-4 max-w-xl text-lg leading-7 text-white/60">
           ChatGPT can then check your real watch history, so it can recommend what to watch next based on what you&apos;ve actually seen.
         </p>
 
