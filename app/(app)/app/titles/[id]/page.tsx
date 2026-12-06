@@ -19,14 +19,16 @@ export default async function TitleDetailsPage({
   const backHref = returnTo?.startsWith("/app/") ? returnTo : "/app/shows";
 
   return (
-    <div className="mx-auto max-w-[720px]">
+    // Edge to edge on phones, like the app's title screen. A card on wider screens.
+    <div className="relative -mx-5 -mt-8 sm:mx-auto sm:mt-0 sm:max-w-[720px]">
       <Link
         href={backHref}
-        className="cask-focus mb-3 inline-flex items-center gap-1 rounded-full bg-white/5 py-2 pl-2 pr-3.5 text-sm font-bold text-white/70 transition hover:bg-white/10 hover:text-white"
+        aria-label="Back"
+        className="cask-focus absolute left-4 top-4 z-20 grid size-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition hover:bg-black/65 active:scale-[0.94] sm:left-5 sm:top-5"
       >
-        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" /> Back
+        <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
       </Link>
-      <div className="overflow-clip rounded-[18px] border border-white/[0.08] bg-[#0a0a0c]">
+      <div className="overflow-clip bg-[#0a0a0c] sm:rounded-[22px] sm:border sm:border-white/[0.08]">
         <TitleDetail id={id} />
       </div>
     </div>

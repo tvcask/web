@@ -10,8 +10,9 @@ export default async function ProtectedLayout({
   children: React.ReactNode;
   modal: React.ReactNode;
 }) {
-  const user = await requireUser();
-  const latestImport = await getLatestImport().catch(() => null);
+  // In parallel: every app page waits on this layout. Signed out, the import
+  // call fails to null and requireUser redirects.
+  const [user, latestImport] = await Promise.all([requireUser(), getLatestImport().catch(() => null)]);
   return (
     <Providers>
       <AppShell user={user} modal={modal} latestImport={latestImport}>

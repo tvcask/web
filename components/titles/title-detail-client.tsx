@@ -1,7 +1,7 @@
 "use client";
 
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight01Icon, Cancel01Icon, FavouriteIcon, PlusSignIcon, Search01Icon, Share01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
+import { AddToListIcon, ArrowDown01Icon, ArrowRight01Icon, FavouriteIcon, PlusSignIcon, Search01Icon, Share01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { celebrate } from "@/lib/celebrate";
 import { TitleListMembership } from "@/components/lists/title-list-membership";
+import { useTitleLists } from "@/lib/query/lists";
 import { mutate } from "@/lib/mutate";
 import { useSetTracked } from "@/lib/query/tracking";
 import { useTitleCast } from "@/lib/query/titles";
@@ -104,6 +105,10 @@ export function TitleDetailClient({
     return () => clearTimeout(timer);
   }, [episodeOffer]);
   const hero = useRef<HTMLDivElement>(null);
+  // One panel under the actions at a time, like the app's sheets.
+  const [panel, setPanel] = useState<"status" | "lists" | null>(null);
+  const togglePanel = (next: "status" | "lists") => setPanel((current) => (current === next ? null : next));
+  const inAList = (useTitleLists(title.id).data ?? []).some((list) => list.containsTitle);
   const [episodeFilter, setEpisodeFilter] = useState(savedView?.filter ?? "all");
   const [episodeQuery, setEpisodeQuery] = useState(savedView?.query ?? "");
   const [episodePages, setEpisodePages] = useState<Record<string, number>>(() => {
@@ -168,6 +173,8 @@ export function TitleDetailClient({
     { value: "completed", label: isMovie ? "Watched" : "Completed" },
     { value: "dropped", label: "Dropped" }
   ] as const;
+
+  const statusLabel = statuses.find((s) => s.value === status)?.label ?? "Tracking";
 
   // Completion needs every episode, not just aired ones — a series still to air can't be finished.
   const isComplete = (set: Set<string>) =>
@@ -288,6 +295,7 @@ export function TitleDetailClient({
   }
 
   function changeStatus(next: string) {
+    setPanel(null);
     const prev = { status, watched, tracked };
     setStatus(next);
     setTracked(true);
@@ -331,6 +339,7 @@ export function TitleDetailClient({
   }
 
   function untrack() {
+    setPanel(null);
     const prev = { tracked, status, favorite, watched };
     setTracked(false);
     setFavorite(false);
@@ -367,7 +376,9 @@ export function TitleDetailClient({
   return (
     <div>
       <DetailDrawerTitle>{title.title}</DetailDrawerTitle>
-      <div ref={hero} className="relative h-[280px] px-6 pt-6 sm:px-8">
+      {/* Wraps everything above the tabs, so a tab switch knows where they stick. */}
+      <div ref={hero}>
+      <div className="relative h-[280px] px-6 pt-6 sm:px-8">
         {title.backdropUrl ? (
           <Image src={title.backdropUrl} alt="" fill sizes="(max-width: 640px) 60vw, 720px" className="object-cover" priority />
         ) : (
@@ -383,6 +394,77 @@ export function TitleDetailClient({
             <p className="mt-1.5 text-sm text-white/60">{meta}</p>
           </div>
         </div>
+      </div>
+
+      {/* Same order as the app: what you're doing with it, then lists,
+          favourite, share. Above the tabs, so it's there on every tab. */}
+      <div className="px-6 pt-5 sm:px-8">
+        <div className="flex items-center gap-2.5">
+          {tracked ? (
+            <button
+              type="button"
+              onClick={() => togglePanel("status")}
+              aria-expanded={panel === "status"}
+              className="cask-focus flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-white/[0.09] text-body font-extrabold text-white transition hover:bg-white/[0.13] active:scale-[0.98]"
+            >
+              <HugeiconsIcon icon={Tick02Icon} className="size-5 text-[var(--accent-text)]" strokeWidth={2.4} />
+              {statusLabel}
+              <HugeiconsIcon icon={ArrowDown01Icon} className={`size-4 text-white/45 transition-transform ${panel === "status" ? "rotate-180" : ""}`} />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={track}
+              className="cask-focus accent-fill flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-body font-extrabold transition active:scale-[0.98]"
+            >
+              <HugeiconsIcon icon={PlusSignIcon} className="size-5" strokeWidth={2.4} /> {isMovie ? "Add to watchlist" : "Track show"}
+            </button>
+          )}
+          <ActionIcon label="Add to list" active={inAList} expanded={panel === "lists"} onClick={() => togglePanel("lists")}>
+            <HugeiconsIcon icon={AddToListIcon} className="size-5" />
+          </ActionIcon>
+          <ActionIcon label={favorite ? "Remove from favorites" : "Add to favorites"} active={favorite} pressed={favorite} onClick={toggleFavorite}>
+            <HugeiconsIcon icon={FavouriteIcon} className={favorite ? "size-5 fill-current" : "size-5"} />
+          </ActionIcon>
+          <ActionIcon label="Share" onClick={share}>
+            <HugeiconsIcon icon={Share01Icon} className="size-5" />
+          </ActionIcon>
+        </div>
+
+        {panel === "status" ? (
+          <div role="group" aria-label="Status" className="surface mt-3 rounded-[16px] p-1.5">
+            {statuses.map((s) => (
+              <button
+                key={s.value}
+                type="button"
+                aria-pressed={status === s.value}
+                onClick={() => changeStatus(s.value)}
+                className="cask-focus flex min-h-11 w-full items-center gap-3 rounded-[11px] px-3 text-left text-body font-bold text-white transition hover:bg-white/[0.05]"
+              >
+                <span
+                  className={`grid size-5 shrink-0 place-items-center rounded-full transition ${status === s.value ? "accent-fill" : "text-transparent ring-2 ring-inset ring-white/20"}`}
+                >
+                  <HugeiconsIcon icon={Tick02Icon} className="size-3" strokeWidth={3} />
+                </span>
+                {s.label}
+              </button>
+            ))}
+            <div className="mx-3 my-1 h-px bg-white/[0.06]" />
+            <button
+              type="button"
+              onClick={untrack}
+              className="cask-focus flex min-h-11 w-full items-center rounded-[11px] px-3 text-left text-body font-bold text-[#ef6d5a] transition hover:bg-white/[0.05]"
+            >
+              Remove from library
+            </button>
+          </div>
+        ) : null}
+        {panel === "lists" ? (
+          <div className="mt-3">
+            <TitleListMembership titleId={title.id} />
+          </div>
+        ) : null}
+      </div>
       </div>
 
       <div role="tablist" aria-label="Title sections" className="nos sticky top-[var(--detail-sticky-top,4rem)] z-10 flex gap-2 overflow-x-auto bg-[#0a0a0c] px-6 py-3 sm:px-8">
@@ -402,44 +484,6 @@ export function TitleDetailClient({
 
       <div className="space-y-6 px-6 pb-10 pt-3 sm:px-8">
         {tab === "overview" ? <div className="space-y-6">
-        <div className="flex items-center gap-3">
-          {tracked ? (
-            <button
-              onClick={untrack}
-              className="accent-fill group flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-body font-extrabold"
-            >
-              <HugeiconsIcon icon={Tick02Icon} className="size-5 group-hover:hidden" />
-              <HugeiconsIcon icon={Cancel01Icon} className="hidden size-5 group-hover:block" />
-              <span className="group-hover:hidden">Tracking</span>
-              <span className="hidden group-hover:block">Untrack</span>
-            </button>
-          ) : (
-            <button
-              onClick={track}
-              className="accent-fill flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-body font-extrabold"
-            >
-              <HugeiconsIcon icon={PlusSignIcon} className="size-5" /> {isMovie ? "Add to watchlist" : "Track show"}
-            </button>
-          )}
-
-          <button
-            onClick={toggleFavorite}
-            className="grid size-[52px] shrink-0 place-items-center rounded-full border border-white/12 text-white transition hover:bg-white/5"
-            style={favorite ? { color: "var(--accent-text)" } : undefined}
-            aria-label="Favorite"
-          >
-            <HugeiconsIcon icon={FavouriteIcon} className={favorite ? "size-5 fill-current" : "size-5"} />
-          </button>
-          <button
-            onClick={share}
-            className="grid size-[52px] shrink-0 place-items-center rounded-full border border-white/12 text-white/80 transition hover:bg-white/5"
-            aria-label="Share"
-          >
-            <HugeiconsIcon icon={Share01Icon} className="size-5" />
-          </button>
-        </div>
-
-        <TitleListMembership titleId={title.id} />
 
         <div className="surface flex flex-col gap-4 rounded-[14px] p-4 sm:flex-row sm:items-center">
           {hasRating ? (
@@ -470,24 +514,6 @@ export function TitleDetailClient({
             </div>
           </div>
         </div>
-
-        {tracked ? (
-          <div className="flex flex-wrap gap-2">
-            {statuses.map((s) => (
-              <button
-                key={s.value}
-                onClick={() => changeStatus(s.value)}
-                className={
-                  status === s.value
-                    ? "accent-fill rounded-full px-4 py-2 text-meta font-bold"
-                    : "rounded-full bg-white/5 px-4 py-2 text-meta font-bold text-white/70 transition hover:text-white"
-                }
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
-        ) : null}
 
         <section>
           <div className="mb-3 flex items-end justify-between gap-3">
@@ -745,6 +771,35 @@ export function TitleDetailClient({
         </p>
       </div>
     </div>
+  );
+}
+
+function ActionIcon({
+  label,
+  active = false,
+  pressed,
+  expanded,
+  onClick,
+  children
+}: {
+  label: string;
+  active?: boolean;
+  pressed?: boolean;
+  expanded?: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+      className={`cask-focus grid size-[52px] shrink-0 place-items-center rounded-full transition active:scale-[0.94] ${active ? "bg-[var(--accent)]/15 text-[var(--accent-text)]" : "bg-white/[0.06] text-white/85 hover:bg-white/[0.11]"}`}
+    >
+      {children}
+    </button>
   );
 }
 
