@@ -44,19 +44,14 @@ export default async function ProfilePage() {
         };
 
   const displayName = user?.name || user?.email?.split("@")[0] || "you";
-  const allShows = showsPage.items;
-  const allMovies = moviesPage.items;
   const favShows = favorites.filter((item) => item.title.type !== "movie");
   const favMovies = favorites.filter((item) => item.title.type === "movie");
   const showCount = showsPage.total;
   const movieCount = moviesPage.total;
   const hasLibrary = showsPage.total + moviesPage.total > 0;
 
-  // Shows and movies moved here when the hero took on follower counts. They are
-  // library totals, which is what this row is for.
+  // One number leads, the rest support it. Same layout as the iPhone app.
   const statTiles = [
-    { label: "Shows", value: showCount.toLocaleString(), accent: false },
-    { label: "Movies", value: movieCount.toLocaleString(), accent: false },
     { label: "Episodes", value: stats.episodesWatched.toLocaleString(), accent: false },
     { label: "TV time", value: duration(stats.tvTimeMinutes), accent: false },
     { label: "Movie time", value: duration(stats.movieTimeMinutes), accent: false },
@@ -70,6 +65,7 @@ export default async function ProfilePage() {
         username={user?.username}
         avatarUrl={user?.avatarUrl}
         level={badges.level}
+        levelProgress={badges.xpIntoLevel / Math.max(badges.xpForNext, 1)}
         followerCount={user?.followerCount}
         followingCount={user?.followingCount}
         action={
@@ -108,30 +104,43 @@ export default async function ProfilePage() {
         }
       />
 
-      <Link
-        href="/app/profile/stats"
-        className="group surface block rounded-[16px] px-5 py-4 transition-colors hover:border-white/[0.14]"
-      >
-        <div className="flex items-center gap-3">
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-y-4 sm:grid-cols-6 sm:gap-y-0">
-            {statTiles.map((tile, i) => (
-              <div key={tile.label} className={i > 0 ? "sm:border-l sm:border-white/[0.08] sm:pl-5" : ""}>
-                <p className="eyebrow">{tile.label}</p>
-                <p className="display mt-1 text-xl" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Link
+          href="/app/profile/stats"
+          className="cask-focus group surface block rounded-[18px] p-5 transition hover:bg-white/[0.05] active:scale-[0.995]"
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="eyebrow">Time watched</p>
+              <p className="display mt-1 text-[34px] leading-none text-white">
+                {duration(stats.tvTimeMinutes + stats.movieTimeMinutes)}
+              </p>
+            </div>
+            <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 shrink-0 text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+          </div>
+          <div className="mt-5 grid grid-cols-4 gap-3">
+            {statTiles.map((tile) => (
+              <div key={tile.label} className="min-w-0">
+                <p className="eyebrow truncate">{tile.label}</p>
+                <p className="display mt-1 truncate text-[17px]" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
                   {tile.value}
                 </p>
               </div>
             ))}
           </div>
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 shrink-0 text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
-        </div>
-      </Link>
+        </Link>
 
-      {allShows.length > 0 ? <TitleRail returnTo="/app/profile" title="Shows" href="/app/library?type=show" items={allShows.map((i) => i.title)} /> : null}
+        {/* The whole library is one tap away. Its rails repeated the Shows and
+            Movies pages, so they are tiles now and favourites lead instead. */}
+        <div className="grid grid-cols-2 gap-3">
+          <LibraryTile label="Shows" count={showCount} href="/app/library?type=show" />
+          <LibraryTile label="Movies" count={movieCount} href="/app/library?type=movie" />
+        </div>
+      </div>
+
       {favShows.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite shows" heart href="/app/library?type=show&favorite=true" items={favShows.map((i) => i.title)} />
       ) : null}
-      {allMovies.length > 0 ? <TitleRail returnTo="/app/profile" title="Movies" href="/app/library?type=movie" items={allMovies.map((i) => i.title)} /> : null}
       {favMovies.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite movies" heart href="/app/library?type=movie&favorite=true" items={favMovies.map((i) => i.title)} />
       ) : null}
@@ -147,6 +156,21 @@ export default async function ProfilePage() {
         </div>
       ) : null}
     </div>
+  );
+}
+
+function LibraryTile({ label, count, href }: { label: string; count: number; href: string }) {
+  return (
+    <Link
+      href={href}
+      className="cask-focus group surface flex flex-col justify-between rounded-[18px] p-5 transition hover:bg-white/[0.05] active:scale-[0.98]"
+    >
+      <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 self-end text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+      <div>
+        <p className="display text-[28px] leading-none text-white">{count.toLocaleString()}</p>
+        <p className="mt-1.5 text-[14px] font-semibold text-white/55">{label}</p>
+      </div>
+    </Link>
   );
 }
 
