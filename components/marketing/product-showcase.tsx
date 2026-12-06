@@ -156,11 +156,11 @@ const iosScreens = [
   },
   {
     src: "/screens/ios-shows.jpg",
-    alt: "tvcask on iPhone showing the watch list with the next episode for each show",
+    alt: "tvcask on iPhone showing the Shows tab, led by an Up next card for the show in progress",
   },
   {
     src: "/screens/ios-explore.jpg",
-    alt: "tvcask on iPhone showing trending shows and movies",
+    alt: "tvcask on iPhone showing Explore: trending carousel, genre chips and friends' activity",
   },
 ];
 
