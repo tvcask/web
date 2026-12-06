@@ -22,6 +22,7 @@ export function MediaRail({
 
   return (
     <section>
+      {title ? (
       <div className="mb-3.5 flex items-baseline justify-between">
         <h2 className="display text-lg text-white">{title}</h2>
         {seeAllHref ? (
@@ -30,6 +31,7 @@ export function MediaRail({
           </Link>
         ) : null}
       </div>
+      ) : null}
       <div className="nos flex gap-3.5 overflow-x-auto pb-1">
         {items.map((item) => {
           const href = returnTo

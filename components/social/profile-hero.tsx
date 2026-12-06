@@ -10,6 +10,8 @@ type Props = {
   followingCount?: number;
   /** Level medallion on the avatar, linking to that person's progress. */
   level?: number;
+  /** 0–1 toward the next level, drawn as a gold ring around the avatar. */
+  levelProgress?: number;
   levelHref?: string;
   /** Primary action: Edit profile on your own page, Follow on someone else's. */
   action?: ReactNode;
@@ -27,6 +29,7 @@ export function ProfileHero({
   followerCount,
   followingCount,
   level,
+  levelProgress,
   levelHref = "/app/profile/badges",
   action,
   controls
@@ -43,7 +46,13 @@ export function ProfileHero({
 
       <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 px-5 pb-5 pt-20 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6 sm:pt-24">
         <div className="relative shrink-0">
-          <Avatar src={avatarUrl} name={name} size={78} className="ring-[3px] ring-white/90" />
+          {levelProgress !== undefined ? <LevelRing progress={levelProgress} /> : null}
+          <Avatar
+            src={avatarUrl}
+            name={name}
+            size={78}
+            className={levelProgress !== undefined ? "m-[7px]" : "ring-[3px] ring-white/90"}
+          />
           {level !== undefined ? (
             <Link
               href={levelHref}
@@ -80,6 +89,31 @@ export function ProfileHero({
         ) : null}
       </div>
     </section>
+  );
+}
+
+const RING = 92;
+const STROKE = 3;
+
+/** XP toward the next level, as a gold arc from 12 o'clock. Same as the app. */
+function LevelRing({ progress }: { progress: number }) {
+  const r = (RING - STROKE) / 2;
+  const c = 2 * Math.PI * r;
+  const p = Math.min(Math.max(progress, 0), 1);
+  return (
+    <svg width={RING} height={RING} className="pointer-events-none absolute inset-0 -rotate-90" aria-hidden>
+      <circle cx={RING / 2} cy={RING / 2} r={r} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={STROKE} />
+      <circle
+        cx={RING / 2}
+        cy={RING / 2}
+        r={r}
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth={STROKE}
+        strokeLinecap="round"
+        strokeDasharray={`${c * p} ${c}`}
+      />
+    </svg>
   );
 }
 

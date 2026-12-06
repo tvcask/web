@@ -20,14 +20,22 @@ function seededGradient(title: string) {
   return `linear-gradient(140deg, hsl(${hue} 42% 32%), hsl(${(hue + 40) % 360} 44% 14%))`;
 }
 
+export const MARKED_EVENT = "tvcask:episode-marked";
+
+/**
+ * A show in progress: art, next episode, watched ring. `hero` lays the same
+ * card out as the big "Up next" card that leads Shows, like the iPhone app.
+ */
 export function UpNextCard({
   item,
   returnTo = "/app/shows",
-  onComplete
+  onComplete,
+  hero = false
 }: {
   item: UserTitleWithTitle;
   returnTo?: string;
   onComplete?: (id: string) => void;
+  hero?: boolean;
 }) {
   const [season, setSeason] = useState(item.nextSeason ?? 1);
   const [next, setNext] = useState(item.nextEpisode ?? 1);
@@ -56,6 +64,7 @@ export function UpNextCard({
       return res;
     },
     onSuccess: (res) => {
+      window.dispatchEvent(new Event(MARKED_EVENT));
       if (!res || res.completed || res.nextEpisode == null) {
         celebrate(item.title.title);
         onComplete?.(item.id);
@@ -69,20 +78,45 @@ export function UpNextCard({
   const marking = advance.isPending;
 
   return (
-    <article className="flex items-center gap-4 overflow-hidden rounded-[20px] bg-white/5 pr-4 sm:gap-5 sm:pr-5">
+    <article
+      className={
+        hero
+          ? "overflow-hidden rounded-[24px] bg-white/5 ring-1 ring-white/[0.06]"
+          : "flex items-center gap-4 overflow-hidden rounded-[20px] bg-white/5 pr-4 sm:gap-5 sm:pr-5"
+      }
+    >
       <Link
         href={href}
-        className="relative h-[88px] w-[116px] shrink-0 self-stretch overflow-hidden sm:h-[96px] sm:w-[150px]"
+        className={
+          hero
+            ? "group relative block aspect-[16/9] w-full overflow-hidden"
+            : "relative h-[88px] w-[116px] shrink-0 self-stretch overflow-hidden sm:h-[96px] sm:w-[150px]"
+        }
         style={item.title.backdropUrl ? undefined : { background: seededGradient(item.title.title) }}
       >
         {item.title.backdropUrl ? (
-          <Image src={item.title.backdropUrl} alt="" fill sizes="150px" className="object-cover" />
+          <Image
+            src={item.title.backdropUrl}
+            alt=""
+            fill
+            sizes={hero ? "(max-width: 700px) 100vw, 672px" : "150px"}
+            priority={hero}
+            className={hero ? "object-cover transition-transform duration-500 group-hover:scale-[1.02]" : "object-cover"}
+          />
         ) : null}
       </Link>
 
-      <div className="min-w-0 flex-1 py-3.5">
+      <div className={hero ? "flex items-center gap-4 px-5 sm:px-6" : "contents"}>
+      <div className={hero ? "min-w-0 flex-1 py-5" : "min-w-0 flex-1 py-3.5"}>
+        {hero ? (
+          <p className="mb-1 text-xxs font-extrabold uppercase tracking-[0.1em]" style={{ color: "var(--accent-text)" }}>
+            Up next
+          </p>
+        ) : null}
         <Link href={href} className="group flex max-w-full items-center gap-1">
-          <span className="truncate text-lg font-extrabold text-white">{item.title.title}</span>
+          <span className={hero ? "display truncate text-2xl text-white" : "truncate text-lg font-extrabold text-white"}>
+            {item.title.title}
+          </span>
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 shrink-0 text-white/35 transition group-hover:text-white/70" />
         </Link>
         <div className="mt-1.5 flex items-baseline gap-2">
@@ -129,6 +163,7 @@ export function UpNextCard({
           ) : null}
         </AnimatePresence>
       </button>
+      </div>
     </article>
   );
 }

@@ -4,14 +4,14 @@ import { MediaRail } from "@/components/titles/media-rail";
 import { Poster } from "@/components/titles/poster";
 import { SearchBox } from "@/components/titles/search-box";
 import { FeedList } from "@/components/social/feed-list";
-import { TabsNav } from "@/components/ui/tabs-nav";
-import { getDiscover, getLibrary, searchTitles } from "@/lib/data";
-import { getFeed } from "@/lib/social";
+import { FeaturedCarousel, FriendsRail, GenreChips, pickFeatured, SectionHeader } from "@/components/titles/explore-sections";
+import { getDiscover, getLibrary, searchTitles, type DiscoverSection } from "@/lib/data";
+import { getFeed, type FeedItem } from "@/lib/social";
 
-const tabs = [
-  { value: "discover", label: "Discover" },
-  { value: "feed", label: "Feed" }
-];
+// Discover returns the big rails first (trending, popular), then genre and
+// origin rails. The big ones stay rails, the rest become chips, so the page
+// ends before people stop scrolling. Same layout as the iPhone app.
+const RAIL_COUNT = 4;
 
 export default async function ExplorePage({
   searchParams
@@ -27,13 +27,13 @@ export default async function ExplorePage({
       ? "/app/explore?tab=feed"
       : "/app/explore";
 
-  // Only the mode being rendered pays for its data. Searching overrides the
-  // tabs, so a search fetches neither the rails nor the feed.
+  // Only the mode being rendered pays for its data. A search fetches neither
+  // the rails nor the feed. ?tab=feed is the full feed behind "From friends".
   const [results, sections, library, feed] = await Promise.all([
     query ? searchTitles(query) : Promise.resolve([]),
     query || following ? Promise.resolve([]) : getDiscover(),
     getLibrary({ limit: 100 }),
-    query || !following ? Promise.resolve({ items: [] }) : getFeed()
+    query ? Promise.resolve({ items: [] }) : getFeed()
   ]);
   const trackedTitleIds = library.map((item) => item.titleId);
 
@@ -42,15 +42,17 @@ export default async function ExplorePage({
       {/* Pinned under the top nav so search and the tabs stay reachable while
           the feed scrolls. -mx/-mt swallow main's padding so cards cannot peek
           through the gap when stuck. */}
-      <header className="sticky top-16 z-20 -mx-5 -mt-8 mb-6 border-b border-white/[0.06] bg-[#0d0c0b]/95 px-5 pb-3 pt-6 backdrop-blur-xl sm:-mx-8 sm:px-8">
-        {/* The nav pill already names the page; a visible title would repeat it. */}
-        <h1 className="sr-only">Explore</h1>
-        <div className="mb-3 md:hidden">
+      <header className="mb-6">
+        {following && !query ? (
+          <Link href="/app/explore" className="mb-2 inline-block text-sm font-bold text-white/50 transition hover:text-white">
+            ‹ Explore
+          </Link>
+        ) : null}
+        <h1 className="display text-4xl leading-tight text-white">{following && !query ? "From friends" : "Explore"}</h1>
+        {/* Desktop searches from the top nav. */}
+        <div className="mt-4 md:hidden">
           <SearchBox initialQuery={query} size="md" className="w-full" />
         </div>
-        {!query ? (
-          <TabsNav tabs={tabs} active={following ? "feed" : "discover"} base="/app/explore" />
-        ) : null}
       </header>
 
       {query ? (
@@ -87,20 +89,7 @@ export default async function ExplorePage({
           {following ? (
             <FeedList initial={feed} trackedTitleIds={trackedTitleIds} />
           ) : sections.some((section) => section.items.length > 0) ? (
-            <div className="space-y-7">
-              {sections
-                .filter((section) => section.items.length > 0)
-                .map((section) => (
-                  <MediaRail
-                    key={section.title}
-                    title={section.title}
-                    items={section.items}
-                    trackedTitleIds={trackedTitleIds}
-                    returnTo="/app/explore"
-                    seeAllHref={`/app/browse/${section.kind}`}
-                  />
-                ))}
-            </div>
+            <DiscoverBody sections={sections} feed={feed.items} trackedTitleIds={trackedTitleIds} />
           ) : (
             <div className="surface rounded-[16px] p-8 text-center">
               <p className="display text-lg text-white">Nothing to explore right now.</p>
@@ -111,6 +100,43 @@ export default async function ExplorePage({
           )}
         </div>
       )}
+    </div>
+  );
+}
+
+function DiscoverBody({
+  sections: all,
+  feed,
+  trackedTitleIds
+}: {
+  sections: DiscoverSection[];
+  feed: FeedItem[];
+  trackedTitleIds: string[];
+}) {
+  const sections = all.filter((section) => section.items.length > 0);
+  const featured = pickFeatured(sections.slice(0, 2));
+  // Rails skip whatever the carousel already shows.
+  const featuredIds = new Set(featured.map((f) => f.title.id));
+  const rails = sections
+    .slice(0, RAIL_COUNT)
+    .map((s) => ({ ...s, items: s.items.filter((t) => !featuredIds.has(t.id)) }));
+  const genres = sections.slice(RAIL_COUNT);
+  const rail = (section: DiscoverSection) => (
+    <section key={section.kind}>
+      <SectionHeader title={section.title} href={`/app/browse/${section.kind}`} />
+      <MediaRail title="" items={section.items} trackedTitleIds={trackedTitleIds} returnTo="/app/explore" />
+    </section>
+  );
+
+  return (
+    <div className="space-y-9">
+      <div className="space-y-5">
+        {featured.length > 0 ? <FeaturedCarousel items={featured} /> : null}
+        {genres.length > 0 ? <GenreChips sections={genres} /> : null}
+      </div>
+      {rails.slice(0, 1).map(rail)}
+      <FriendsRail items={feed} />
+      {rails.slice(1).map(rail)}
     </div>
   );
 }
