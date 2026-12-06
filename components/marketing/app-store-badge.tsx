@@ -23,8 +23,8 @@ export function AppStoreBadge({ className }: { className?: string }) {
     >
       <AppleGlyph className="size-6" />
       <span className="flex flex-col items-start leading-none">
-        <span className="text-[10px] font-medium tracking-wide">Download on the</span>
-        <span className="mt-1 text-[17px] font-semibold leading-none">App Store</span>
+        <span className="text-xxs font-medium tracking-wide">Download on the</span>
+        <span className="mt-1 text-lg font-semibold leading-none">App Store</span>
       </span>
     </a>
   );

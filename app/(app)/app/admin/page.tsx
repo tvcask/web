@@ -84,7 +84,7 @@ function StatCard({ label, value, href }: { label: string; value: number; href?:
   const content = (
     <>
       <p className="eyebrow">{label}</p>
-      <p className="display mt-2 text-[22px] text-white">{value.toLocaleString()}</p>
+      <p className="display mt-2 text-2xl text-white">{value.toLocaleString()}</p>
     </>
   );
   if (href) {

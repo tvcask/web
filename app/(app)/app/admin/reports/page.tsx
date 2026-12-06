@@ -50,14 +50,14 @@ export default async function AdminReportsPage({
                   </p>
                   <span className="text-xs font-semibold text-white/35">@{report.subjectUsername}</span>
                   {report.subjectSuspended ? (
-                    <span className="rounded-full bg-[#ef6d5a]/15 px-2 py-0.5 text-[11px] font-bold text-[#ef6d5a]">
+                    <span className="rounded-full bg-[#ef6d5a]/15 px-2 py-0.5 text-xxs font-bold text-[#ef6d5a]">
                       banned
                     </span>
                   ) : null}
                   {/* Repeat reports are the strongest signal in the queue, so
                       they are called out rather than left to be counted. */}
                   {report.subjectOpenReports > 1 ? (
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold text-white/70">
+                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-xxs font-bold text-white/70">
                       {report.subjectOpenReports} open
                     </span>
                   ) : null}

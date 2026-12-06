@@ -13,16 +13,10 @@ export function AuthCard({
 }) {
   return (
     <div className="soft-enter w-full max-w-[400px]">
-      <div
-        className="relative overflow-hidden rounded-[20px] bg-white/[0.045] p-7 sm:p-8"
-        style={{ boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.1), 0 32px 80px -32px rgba(0,0,0,0.9)" }}
-      >
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(224,169,96,0.55), transparent)" }}
-        />
-        <h1 className="display text-[26px] leading-tight text-white">{title}</h1>
+      {/* Phones get the form straight on the page, like the app. The card
+          comes back once there is room around it. */}
+      <div className="relative sm:overflow-hidden sm:rounded-[22px] sm:bg-white/[0.045] sm:p-8 sm:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1),0_32px_80px_-32px_rgba(0,0,0,0.9)] sm:backdrop-blur-xl lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+        <h1 className="display text-3xl leading-tight text-white">{title}</h1>
         {subtitle ? <p className="mt-2 text-sm leading-6 text-white/50">{subtitle}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
@@ -47,7 +41,7 @@ export function Field({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor={htmlFor} className="text-[13px] font-semibold text-white/70">
+        <label htmlFor={htmlFor} className="text-meta font-semibold text-white/70">
           {label}
         </label>
         {hint}

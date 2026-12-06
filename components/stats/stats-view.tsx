@@ -43,7 +43,7 @@ export function StatsView({
         {tiles.map((tile) => (
           <div key={tile.label} className="surface rounded-[14px] px-5 py-4">
             <p className="eyebrow">{tile.label}</p>
-            <p className="display mt-2 text-[22px]" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
+            <p className="display mt-2 text-2xl" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
               {tile.value}
             </p>
           </div>

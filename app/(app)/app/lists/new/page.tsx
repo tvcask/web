@@ -33,10 +33,10 @@ export default function NewListPage() {
           Public list
         </label>
         <div className="mt-6 flex gap-3">
-          <SubmitButton pendingLabel="Creating..." className="accent-fill h-10 rounded-full px-5 text-[13.5px] font-bold">
+          <SubmitButton pendingLabel="Creating..." className="accent-fill h-10 rounded-full px-5 text-sm font-bold">
             Create list
           </SubmitButton>
-          <Link href="/app/profile" className="inline-flex h-10 items-center rounded-full border border-white/12 px-5 text-[13.5px] font-bold text-white">
+          <Link href="/app/profile" className="inline-flex h-10 items-center rounded-full border border-white/12 px-5 text-sm font-bold text-white">
             Cancel
           </Link>
         </div>

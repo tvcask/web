@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+import { Poster } from "@/components/titles/poster";
+
+const COLLAPSED_COUNT = 10;
+
+export type CreditCard = { id: string; href: string; title: string; posterUrl?: string | null; character?: string; year?: number | null };
+
+export function CreditGrid({ label, credits }: { label: string; credits: CreditCard[] }) {
+  const [expanded, setExpanded] = useState(false);
+  if (credits.length === 0) return null;
+  const visible = expanded ? credits : credits.slice(0, COLLAPSED_COUNT);
+
+  return (
+    <section className="mt-9">
+      <div className="mb-3 flex items-baseline gap-2">
+        <h2 className="display text-lg text-white">{label}</h2>
+        <span className="text-meta font-bold text-white/35">{credits.length}</span>
+      </div>
+      <div className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-5">
+        {visible.map((credit) => (
+          <Link key={credit.id} href={credit.href} className="lift min-w-0">
+            <Poster src={credit.posterUrl} title={credit.title} alt={`${credit.title} poster`} className="rounded-[12px]" />
+            <p className="mt-2 truncate text-xs font-bold text-white">{credit.title}</p>
+            <p className="truncate text-xxs text-white/40">{[credit.year, credit.character].filter(Boolean).join(" · ")}</p>
+          </Link>
+        ))}
+      </div>
+      {credits.length > COLLAPSED_COUNT ? (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          className="cask-focus mt-5 rounded-full bg-white/5 px-4 py-2 text-meta font-bold text-white/70 transition hover:text-white"
+        >
+          {expanded ? "Show less" : `Show all ${credits.length}`}
+        </button>
+      ) : null}
+    </section>
+  );
+}

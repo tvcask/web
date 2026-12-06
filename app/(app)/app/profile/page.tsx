@@ -1,42 +1,57 @@
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowRight01Icon, FavouriteIcon, PlusSignIcon, Settings01Icon, UserAdd01Icon, ViewIcon } from '@hugeicons/core-free-icons';
+import { ArrowRight01Icon, PlusSignIcon, Settings01Icon, UserAdd01Icon, ViewIcon } from '@hugeicons/core-free-icons';
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Poster } from "@/components/titles/poster";
 import { TitleRail } from "@/components/titles/title-rail";
+import { ListCard } from "@/components/lists/list-card";
+import { ShareButton, type ShareBlocker } from "@/components/public-page/share-button";
+import { enablePublicPageAction } from "@/app/actions";
+import { publicPagePath } from "@/lib/public-page-paths";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ProfileHero, heroActionClass, heroControlClass } from "@/components/social/profile-hero";
-import { getBadges, getLibrary, getLibraryPage, getList, getLists, getStats, type UserListDetail } from "@/lib/data";
+import { Suspense } from "react";
+import { getBadges, getLibrary, getLibraryPage, getList, getLists, getSettings, getStats, type UserList, type UserListDetail } from "@/lib/data";
 import { duration } from "@/lib/dates";
 
 export default async function ProfilePage() {
-  // Fetch shows and movies separately so neither type is starved by a shared
-  // page cap, and pull favorites directly instead of filtering a capped list.
-  const [user, stats, badges, showsPage, moviesPage, favorites, lists] = await Promise.all([
+  // One round of requests. Shows and movies are only counted here (the tiles),
+  // so a one-row page is enough to read each total.
+  const [user, stats, badges, showsPage, moviesPage, favorites, lists, settings] = await Promise.all([
     getCurrentUser(),
     getStats(),
     getBadges(),
-    getLibraryPage({ type: "show", limit: 40 }),
-    getLibraryPage({ type: "movie", limit: 40 }),
+    getLibraryPage({ type: "show", limit: 1 }),
+    getLibraryPage({ type: "movie", limit: 1 }),
     getLibrary({ favorite: true, limit: 40 }),
-    getLists()
+    getLists(),
+    getSettings()
   ]);
-  const listDetails = (await Promise.all(lists.slice(0, 6).map((list) => getList(list.id)))).filter(Boolean) as UserListDetail[];
+
+  const shareBlocker: ShareBlocker | undefined = settings.privateProfile
+    ? {
+        title: "Your profile is private",
+        message: "A private profile stays hidden from everyone, including on your public page. Turn it off in settings to share it.",
+        href: "/app/settings",
+        hrefLabel: "Privacy settings"
+      }
+    : settings.publicPage
+      ? undefined
+      : {
+          title: "Turn on your public page?",
+          message: "Anyone with the link will be able to see your name, bio, links and public lists. Never your history or stats.",
+          confirmLabel: "Turn on and share",
+          confirm: enablePublicPageAction
+        };
 
   const displayName = user?.name || user?.email?.split("@")[0] || "you";
-  const allShows = showsPage.items;
-  const allMovies = moviesPage.items;
   const favShows = favorites.filter((item) => item.title.type !== "movie");
   const favMovies = favorites.filter((item) => item.title.type === "movie");
   const showCount = showsPage.total;
   const movieCount = moviesPage.total;
   const hasLibrary = showsPage.total + moviesPage.total > 0;
 
-  // Shows and movies moved here when the hero took on follower counts. They are
-  // library totals, which is what this row is for.
+  // One number leads, the rest support it. Same layout as the iPhone app.
   const statTiles = [
-    { label: "Shows", value: showCount.toLocaleString(), accent: false },
-    { label: "Movies", value: movieCount.toLocaleString(), accent: false },
     { label: "Episodes", value: stats.episodesWatched.toLocaleString(), accent: false },
     { label: "TV time", value: duration(stats.tvTimeMinutes), accent: false },
     { label: "Movie time", value: duration(stats.movieTimeMinutes), accent: false },
@@ -50,6 +65,7 @@ export default async function ProfilePage() {
         username={user?.username}
         avatarUrl={user?.avatarUrl}
         level={badges.level}
+        levelProgress={badges.xpIntoLevel / Math.max(badges.xpForNext, 1)}
         followerCount={user?.followerCount}
         followingCount={user?.followingCount}
         action={
@@ -69,6 +85,15 @@ export default async function ProfilePage() {
                 <HugeiconsIcon icon={ViewIcon} className="size-[18px]" />
               </Link>
             ) : null}
+            {user?.username ? (
+              <ShareButton
+                path={publicPagePath(user.username)}
+                title={displayName}
+                iconOnly
+                className={heroControlClass}
+                blocker={shareBlocker}
+              />
+            ) : null}
             <Link href="/app/people" aria-label="Find people" className={heroControlClass}>
               <HugeiconsIcon icon={UserAdd01Icon} className="size-[18px]" />
             </Link>
@@ -79,34 +104,51 @@ export default async function ProfilePage() {
         }
       />
 
-      <Link
-        href="/app/profile/stats"
-        className="group surface block rounded-[16px] px-5 py-4 transition-colors hover:border-white/[0.14]"
-      >
-        <div className="flex items-center gap-3">
-          <div className="grid min-w-0 flex-1 grid-cols-3 gap-y-4 sm:grid-cols-6 sm:gap-y-0">
-            {statTiles.map((tile, i) => (
-              <div key={tile.label} className={i > 0 ? "sm:border-l sm:border-white/[0.08] sm:pl-5" : ""}>
-                <p className="eyebrow">{tile.label}</p>
-                <p className="display mt-1 text-xl" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <Link
+          href="/app/profile/stats"
+          className="cask-focus group surface block rounded-[18px] p-5 transition hover:bg-white/[0.05] active:scale-[0.995]"
+        >
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="eyebrow">Time watched</p>
+              <p className="display mt-1 text-4xl leading-none text-white">
+                {duration(stats.tvTimeMinutes + stats.movieTimeMinutes)}
+              </p>
+            </div>
+            <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 shrink-0 text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+          </div>
+          <div className="mt-5 grid grid-cols-4 gap-3">
+            {statTiles.map((tile) => (
+              <div key={tile.label} className="min-w-0">
+                <p className="eyebrow truncate">{tile.label}</p>
+                <p className="display mt-1 truncate text-lg" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
                   {tile.value}
                 </p>
               </div>
             ))}
           </div>
-          <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 shrink-0 text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
-        </div>
-      </Link>
+        </Link>
 
-      {allShows.length > 0 ? <TitleRail returnTo="/app/profile" title="Shows" href="/app/library?type=show" items={allShows.map((i) => i.title)} /> : null}
+        {/* The whole library is one tap away. Its rails repeated the Shows and
+            Movies pages, so they are tiles now and favourites lead instead. */}
+        <div className="grid grid-cols-2 gap-3">
+          <LibraryTile label="Shows" count={showCount} href="/app/library?type=show" />
+          <LibraryTile label="Movies" count={movieCount} href="/app/library?type=movie" />
+        </div>
+      </div>
+
       {favShows.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite shows" heart href="/app/library?type=show&favorite=true" items={favShows.map((i) => i.title)} />
       ) : null}
-      {allMovies.length > 0 ? <TitleRail returnTo="/app/profile" title="Movies" href="/app/library?type=movie" items={allMovies.map((i) => i.title)} /> : null}
       {favMovies.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite movies" heart href="/app/library?type=movie&favorite=true" items={favMovies.map((i) => i.title)} />
       ) : null}
-      <ListsSection lists={listDetails} total={lists.length} />
+      {/* List cards need each list's posters, one request per list. Streamed,
+          so they never hold up the rest of the profile. */}
+      <Suspense fallback={<ListsSkeleton count={Math.min(lists.length, 6)} />}>
+        <ListsSection lists={lists} />
+      </Suspense>
 
       {!hasLibrary ? (
         <div className="surface rounded-[16px] p-8">
@@ -121,12 +163,42 @@ export default async function ProfilePage() {
   );
 }
 
-function ListsSection({ lists, total }: { lists: UserListDetail[]; total: number }) {
+function LibraryTile({ label, count, href }: { label: string; count: number; href: string }) {
+  return (
+    <Link
+      href={href}
+      className="cask-focus group surface flex flex-col justify-between rounded-[18px] p-5 transition hover:bg-white/[0.05] active:scale-[0.98]"
+    >
+      <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 self-end text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+      <div>
+        <p className="display text-3xl leading-none text-white">{count.toLocaleString()}</p>
+        <p className="mt-1.5 text-sm font-semibold text-white/55">{label}</p>
+      </div>
+    </Link>
+  );
+}
+
+function ListsSkeleton({ count }: { count: number }) {
+  return (
+    <section>
+      <div className="mb-3 h-7 w-24 rounded-md bg-white/[0.05]" />
+      <div className="grid gap-3 md:grid-cols-2">
+        {Array.from({ length: Math.max(count, 1) }).map((_, i) => (
+          <div key={i} className="surface h-[118px] animate-pulse rounded-[14px]" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+async function ListsSection({ lists: all }: { lists: UserList[] }) {
+  const total = all.length;
+  const lists = (await Promise.all(all.slice(0, 6).map((list) => getList(list.id)))).filter(Boolean) as UserListDetail[];
   return (
     <section>
       <div className="mb-3 flex items-center gap-2">
         <h2 className="display text-lg text-white">Lists</h2>
-        <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] font-bold text-white/45">{total}</span>
+        <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">{total}</span>
         <Link
           href="/app/lists/new"
           className="ml-auto grid size-8 place-items-center rounded-full border border-white/12 text-white/70 transition hover:bg-white/5 hover:text-white"
@@ -134,32 +206,16 @@ function ListsSection({ lists, total }: { lists: UserListDetail[]; total: number
         >
           <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
         </Link>
+        {total > lists.length ? (
+          <Link href="/app/lists" className="text-white/40 transition hover:text-white" aria-label="All lists">
+            <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
+          </Link>
+        ) : null}
       </div>
 
       {lists.length > 0 ? (
         <div className="grid gap-3 md:grid-cols-2">
-          {lists.map((list) => (
-            <Link key={list.id} href={`/app/lists/${list.id}`} className="surface rounded-[14px] p-4 transition hover:bg-white/[0.04]">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-white">{list.name}</p>
-                  <p className="mt-1 text-xs font-semibold text-white/40">{(list.itemCount ?? list.items.length).toLocaleString()} titles</p>
-                </div>
-                <HugeiconsIcon icon={ArrowRight01Icon} className="mt-0.5 size-5 shrink-0 text-white/30" />
-              </div>
-              {list.items.length > 0 ? (
-                <div className="mt-3 flex -space-x-3">
-                  {list.items.slice(0, 5).map((item) => (
-                    <div key={item.id} className="w-[46px] overflow-hidden rounded-[8px] ring-2 ring-[#11100e]">
-                      <Poster src={item.title.posterUrl} title={item.title.title} className="rounded-[8px]" />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="mt-3 text-sm text-white/45">No titles yet.</p>
-              )}
-            </Link>
-          ))}
+          {lists.map((list) => <ListCard key={list.id} list={list} />)}
         </div>
       ) : (
         <div className="surface rounded-[14px] p-5">

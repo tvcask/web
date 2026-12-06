@@ -40,8 +40,8 @@ export function AccountMenu({ name, email, avatarUrl }: { name: string; email?: 
       {open ? (
         <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-64 rounded-[14px] border border-white/[0.09] bg-[#131316] p-2 shadow-2xl shadow-black/60" role="menu">
           <div className="border-b border-white/[0.06] px-2 pb-3 pt-1.5">
-            <p className="display truncate text-[15px] text-white">{name}</p>
-            {email ? <p className="truncate text-[13px] text-white/40">{email}</p> : null}
+            <p className="display truncate text-body text-white">{name}</p>
+            {email ? <p className="truncate text-meta text-white/40">{email}</p> : null}
           </div>
           <div className="py-1">
             <MenuLink href="/app/profile" icon={UserIcon} label="Profile" onClick={() => setOpen(false)} />

@@ -37,7 +37,7 @@ export function FeedList({ initial, trackedTitleIds }: { initial: FeedPage; trac
         </p>
         <Link
           href="/app/people"
-          className="mt-5 inline-flex h-10 items-center rounded-full bg-[var(--accent)] px-5 text-[13px] font-bold text-[var(--on-accent)] transition hover:opacity-90"
+          className="mt-5 inline-flex h-10 items-center rounded-full bg-[var(--accent)] px-5 text-meta font-bold text-[var(--on-accent)] transition hover:opacity-90"
         >
           Find people
         </Link>

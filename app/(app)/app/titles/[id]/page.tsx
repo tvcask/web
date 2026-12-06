@@ -1,7 +1,7 @@
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Cancel01Icon } from '@hugeicons/core-free-icons';
-import Link from "next/link";
+import { DetailPage } from "@/components/ui/detail-page";
 import { TitleDetail } from "@/components/titles/title-detail";
+import { ReopenInDrawer } from "@/components/ui/reopen-in-drawer";
+import { drawerBackdrop } from "@/lib/detail-return";
 
 export default async function TitleDetailsPage({
   params,
@@ -12,22 +12,13 @@ export default async function TitleDetailsPage({
 }) {
   const { id } = await params;
   const { returnTo } = await searchParams;
+  const listHref = drawerBackdrop(returnTo);
+  if (listHref) return <ReopenInDrawer listHref={listHref} />;
   const backHref = returnTo?.startsWith("/app/") ? returnTo : "/app/shows";
 
   return (
-    <div className="mx-auto max-w-[640px]">
-      <div className="mb-3">
-        <Link
-          href={backHref}
-          className="inline-flex size-9 items-center justify-center rounded-full bg-white/5 text-white transition hover:bg-white/10"
-          aria-label="Back"
-        >
-          <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-        </Link>
-      </div>
-      <div className="overflow-hidden rounded-[18px] border border-white/[0.08] bg-[#0a0a0c]">
-        <TitleDetail id={id} />
-      </div>
-    </div>
+    <DetailPage backHref={backHref}>
+      <TitleDetail id={id} />
+    </DetailPage>
   );
 }

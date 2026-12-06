@@ -5,8 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { api, ApiError } from "@/lib/api";
 import { TOKEN_COOKIE } from "@/lib/auth/constants";
-import type { ImportRecord } from "@/lib/data";
-import { isWatchRegion } from "@/lib/regions";
+import type { ImportRecord, UserListDetail } from "@/lib/data";
 
 type AuthResponse = { token: string; expiresAt: string };
 
@@ -23,7 +22,7 @@ async function setSession(res: AuthResponse) {
 
 function safeReturnTo(formData: FormData) {
   const returnTo = formData.get("returnTo");
-  if (typeof returnTo === "string" && returnTo.startsWith("/app/")) {
+  if (typeof returnTo === "string" && (returnTo.startsWith("/app/") || returnTo.startsWith("/connect?"))) {
     return returnTo;
   }
   return "/app/shows";
@@ -89,18 +88,28 @@ export async function resetPasswordAction(formData: FormData) {
   redirect("/login?reset=1");
 }
 
+const PUBLIC_PROFILE_FIELDS = ["bio", "instagram", "letterboxd", "website"] as const;
+
 export async function updateProfileAction(formData: FormData) {
-  const body: { name?: string; username?: string; avatarUrl?: string } = {};
+  const body: Record<string, string> = {};
   const name = formData.get("name");
   const username = formData.get("username");
   const avatarUrl = formData.get("avatarUrl");
   if (typeof name === "string" && name.trim()) body.name = name.trim();
   if (typeof username === "string" && username.trim()) body.username = username.trim();
   if (typeof avatarUrl === "string") body.avatarUrl = avatarUrl.trim();
+  // Sent even when empty, which is how they get cleared.
+  for (const field of PUBLIC_PROFILE_FIELDS) {
+    const value = formData.get(field);
+    if (typeof value === "string") body[field] = value;
+  }
   try {
     await api("/v1/me", { method: "PATCH", body });
   } catch (e) {
-    const reason = e instanceof ApiError && e.status === 409 ? "username" : "profile";
+    const invalidField = e instanceof ApiError && e.status === 400
+      ? PUBLIC_PROFILE_FIELDS.find((field) => e.message.toLowerCase().includes(field))
+      : undefined;
+    const reason = e instanceof ApiError && e.status === 409 ? "username" : (invalidField ?? "profile");
     redirect(`/app/profile/edit?error=${reason}`);
   }
   revalidatePath("/app/profile");
@@ -153,21 +162,6 @@ export async function logoutEverywhereAction() {
   redirect("/login");
 }
 
-export async function updateWatchRegionAction(formData: FormData) {
-  const watchRegion = String(formData.get("watchRegion") ?? "").toUpperCase();
-  if (!isWatchRegion(watchRegion)) {
-    redirect("/app/settings?error=region");
-  }
-  try {
-    await api("/v1/me/settings", { method: "PATCH", body: { watchRegion } });
-  } catch {
-    redirect("/app/settings?error=region");
-  }
-  revalidatePath("/app/settings");
-  revalidatePath("/app/titles/[id]", "page");
-  redirect("/app/settings?saved=region");
-}
-
 export async function getImportStatus(id: string): Promise<ImportRecord> {
   return api<ImportRecord>(`/v1/me/import/${id}`);
 }
@@ -198,6 +192,26 @@ export async function updateListAction(formData: FormData) {
   revalidatePath("/app/profile");
   revalidatePath(`/app/lists/${id}`);
   redirect(`/app/lists/${id}?saved=1`);
+}
+
+// Turns on what a shared link needs, so Share can go ahead straight after. A list
+// keeps its name and description: the update replaces them.
+export async function publishListAction(listId: string, listPublic: boolean) {
+  if (!listPublic) {
+    const list = await api<UserListDetail>(`/v1/lists/${listId}`);
+    await api(`/v1/me/lists/${listId}`, {
+      method: "PATCH",
+      body: { name: list.name, description: list.description ?? "", isPublic: true }
+    });
+  }
+  await enablePublicPageAction();
+  revalidatePath(`/app/lists/${listId}`);
+}
+
+export async function enablePublicPageAction() {
+  await api("/v1/me/settings", { method: "PATCH", body: { publicPage: true } });
+  revalidatePath("/app/profile");
+  revalidatePath("/app/profile/edit");
 }
 
 export async function deleteListAction(formData: FormData) {

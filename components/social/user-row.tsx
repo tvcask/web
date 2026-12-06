@@ -14,7 +14,7 @@ export function UserRow({ user }: { user: UserCard }) {
         <Avatar src={user.avatarUrl} name={user.name} size={44} />
         <span className="min-w-0">
           <span className="block truncate font-bold text-white">{user.name || user.username}</span>
-          <span className="block truncate text-[13px] font-semibold text-white/45">@{user.username}</span>
+          <span className="block truncate text-meta font-semibold text-white/45">@{user.username}</span>
         </span>
       </Link>
       <FollowButton user={user} />

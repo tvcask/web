@@ -10,6 +10,8 @@ type Props = {
   followingCount?: number;
   /** Level medallion on the avatar, linking to that person's progress. */
   level?: number;
+  /** 0–1 toward the next level, drawn as a gold ring around the avatar. */
+  levelProgress?: number;
   levelHref?: string;
   /** Primary action: Edit profile on your own page, Follow on someone else's. */
   action?: ReactNode;
@@ -27,6 +29,7 @@ export function ProfileHero({
   followerCount,
   followingCount,
   level,
+  levelProgress,
   levelHref = "/app/profile/badges",
   action,
   controls
@@ -43,12 +46,18 @@ export function ProfileHero({
 
       <div className="relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 px-5 pb-5 pt-20 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6 sm:pt-24">
         <div className="relative shrink-0">
-          <Avatar src={avatarUrl} name={name} size={78} className="ring-[3px] ring-white/90" />
+          {levelProgress !== undefined ? <LevelRing progress={levelProgress} /> : null}
+          <Avatar
+            src={avatarUrl}
+            name={name}
+            size={78}
+            className={levelProgress !== undefined ? "m-[7px]" : "ring-[3px] ring-white/90"}
+          />
           {level !== undefined ? (
             <Link
               href={levelHref}
               aria-label={`Level ${level}, see progress`}
-              className="absolute -bottom-1 -right-1 grid h-7 min-w-7 place-items-center rounded-full border-2 border-black px-1.5 text-[11px] font-extrabold transition hover:brightness-110"
+              className="absolute -bottom-1 -right-1 grid h-7 min-w-7 place-items-center rounded-full border-2 border-black px-1.5 text-xxs font-extrabold transition hover:brightness-110"
               style={{ backgroundColor: "#ca9a65", color: "#000000" }}
             >
               {level}
@@ -57,10 +66,10 @@ export function ProfileHero({
         </div>
 
         <div className="min-w-0">
-          <p className="display truncate text-[22px] leading-tight text-white sm:text-[26px]">{name}</p>
+          <p className="display truncate text-2xl leading-tight text-white sm:text-3xl">{name}</p>
           {username ? <p className="truncate text-sm font-semibold text-white/50">@{username}</p> : null}
           {counts ? (
-            <div className="mt-2 flex items-center gap-4 text-[13px] font-semibold text-white/70">
+            <div className="mt-2 flex items-center gap-4 text-meta font-semibold text-white/70">
               <Link href={`/app/u/${username}/followers`} className="transition hover:text-white">
                 <b className="text-white">{followerCount.toLocaleString()}</b>{" "}
                 {followerCount === 1 ? "Follower" : "Followers"}
@@ -80,6 +89,31 @@ export function ProfileHero({
         ) : null}
       </div>
     </section>
+  );
+}
+
+const RING = 92;
+const STROKE = 3;
+
+/** XP toward the next level, as a gold arc from 12 o'clock. Same as the app. */
+function LevelRing({ progress }: { progress: number }) {
+  const r = (RING - STROKE) / 2;
+  const c = 2 * Math.PI * r;
+  const p = Math.min(Math.max(progress, 0), 1);
+  return (
+    <svg width={RING} height={RING} className="pointer-events-none absolute inset-0 -rotate-90" aria-hidden>
+      <circle cx={RING / 2} cy={RING / 2} r={r} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={STROKE} />
+      <circle
+        cx={RING / 2}
+        cy={RING / 2}
+        r={r}
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth={STROKE}
+        strokeLinecap="round"
+        strokeDasharray={`${c * p} ${c}`}
+      />
+    </svg>
   );
 }
 

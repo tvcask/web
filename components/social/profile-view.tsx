@@ -119,7 +119,7 @@ export function ProfileView({ profile: initial, preview = false }: { profile: Us
         <section>
           <div className="mb-3 flex items-center gap-2">
             <h2 className="display text-lg text-white">Lists</h2>
-            <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] font-bold text-white/45">
+            <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">
               {lists.length}
             </span>
           </div>
@@ -143,7 +143,7 @@ export function ProfileView({ profile: initial, preview = false }: { profile: Us
                   <div className="mt-3 flex -space-x-3">
                     {(list.titles ?? []).map((title) => (
                       <div key={title.id} className="w-[46px] overflow-hidden rounded-[8px] ring-2 ring-[#11100e]">
-                        <Poster src={title.posterUrl} title={title.title} className="rounded-[8px]" />
+                        <Poster src={title.posterUrl} title={title.title} className="rounded-[8px]" sizes="46px" />
                       </div>
                     ))}
                   </div>
