@@ -7,7 +7,7 @@ import { Poster } from "@/components/titles/poster";
 
 const COLLAPSED_COUNT = 10;
 
-export type CreditCard = { id: string; href: string; title: string; posterUrl?: string | null; character?: string };
+export type CreditCard = { id: string; href: string; title: string; posterUrl?: string | null; character?: string; year?: number | null };
 
 export function CreditGrid({ label, credits }: { label: string; credits: CreditCard[] }) {
   const [expanded, setExpanded] = useState(false);
@@ -15,18 +15,17 @@ export function CreditGrid({ label, credits }: { label: string; credits: CreditC
   const visible = expanded ? credits : credits.slice(0, COLLAPSED_COUNT);
 
   return (
-    <section className="mt-8 border-t border-white/[0.07] pt-6">
-      <div className="mb-4 flex items-center gap-3">
-        <span className="h-px w-7 bg-[var(--accent)]/70" aria-hidden />
-        <h2 className="eyebrow">{label}</h2>
-        <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">{credits.length}</span>
+    <section className="mt-9">
+      <div className="mb-3 flex items-baseline gap-2">
+        <h2 className="display text-lg text-white">{label}</h2>
+        <span className="text-meta font-bold text-white/35">{credits.length}</span>
       </div>
       <div className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-5">
         {visible.map((credit) => (
           <Link key={credit.id} href={credit.href} className="lift min-w-0">
             <Poster src={credit.posterUrl} title={credit.title} alt={`${credit.title} poster`} className="rounded-[12px]" />
             <p className="mt-2 truncate text-xs font-bold text-white">{credit.title}</p>
-            {credit.character ? <p className="truncate text-xxs text-white/40">{credit.character}</p> : null}
+            <p className="truncate text-xxs text-white/40">{[credit.year, credit.character].filter(Boolean).join(" · ")}</p>
           </Link>
         ))}
       </div>

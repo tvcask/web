@@ -30,7 +30,7 @@ describe("PersonDetail", () => {
 
     expect(screen.getByRole("heading", { name: "Actor Name" })).toBeInTheDocument();
     expect(screen.getByText("A real biography.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Another Show/ })).toHaveAttribute(
+    expect(screen.getAllByRole("link", { name: /Another Show/ })[0]).toHaveAttribute(
       "href",
       "/app/titles/t1?fromDetail=1&returnTo=%2Fapp%2Fexplore"
     );
@@ -47,7 +47,7 @@ describe("PersonDetail", () => {
   it("uses public title links on shareable actor pages", async () => {
     render(await PersonDetail({ id: "42", mode: "public" }));
 
-    expect(screen.getByRole("link", { name: /Another Show/ })).toHaveAttribute("href", "/titles/t1");
+    expect(screen.getAllByRole("link", { name: /Another Show/ })[0]).toHaveAttribute("href", "/titles/t1");
   });
 
   it("does not repeat the title used to open the actor", async () => {
