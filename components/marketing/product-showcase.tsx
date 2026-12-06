@@ -85,7 +85,7 @@ export function HeroProductPreview() {
       <div className="surface overflow-hidden rounded-[18px] p-2 shadow-2xl shadow-black/40">
         <div className="relative aspect-[1966/1240] overflow-hidden rounded-[12px] bg-black">
           <Image
-            src="/screens/web-library.jpg"
+            src="/screens/web-library.webp"
             alt="A tvcask profile on the web with rows of tracked shows, favorite shows, and movies"
             fill
             sizes="(max-width: 1024px) 100vw, 990px"
@@ -151,15 +151,15 @@ const iosHighlights = [
 
 const iosScreens = [
   {
-    src: "/screens/ios-detail.jpg",
+    src: "/screens/ios-detail.webp",
     alt: "tvcask on iPhone showing a show page with rating, where to watch, and cast",
   },
   {
-    src: "/screens/ios-shows.jpg",
+    src: "/screens/ios-shows.webp",
     alt: "tvcask on iPhone showing the Shows tab, led by an Up next card for the show in progress",
   },
   {
-    src: "/screens/ios-explore.jpg",
+    src: "/screens/ios-explore.webp",
     alt: "tvcask on iPhone showing Explore: trending carousel, genre chips and friends' activity",
   },
 ];
