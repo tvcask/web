@@ -48,7 +48,7 @@ export default function SupportPage() {
         <h1 className="display mt-3 text-4xl leading-tight text-white sm:text-5xl">
           How can we help?
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-8 text-white/60">
+        <p className="mt-5 max-w-2xl text-base leading-7 text-white/60">
           Find help with your account, watch history, or TV Time import. If the
           answer is not here, email us and we will take a look.
         </p>
@@ -70,7 +70,7 @@ export default function SupportPage() {
 
         <section className="card mt-8 rounded-[16px] p-6 sm:p-8">
           <h2 className="display text-2xl text-white">Contact support</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/60">
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">
             Tell us what happened, which device you were using, and the email
             address on your account. Never send your password. Your TV Time
             export contains personal data, so only share it if support asks for

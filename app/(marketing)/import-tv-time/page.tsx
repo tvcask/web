@@ -162,12 +162,12 @@ export default function ImportTvTimePage() {
             <h1 className="display max-w-3xl text-4xl leading-[1.05] text-white sm:text-5xl md:text-6xl">
               {title}
             </h1>
-            <p className="max-w-xl text-lg leading-8 text-white/58">
+            <p className="max-w-xl text-lg leading-7 text-white/60">
               Import your official TV Time GDPR export or TV Time Out ZIP.
               Keep your shows, movies, watched episodes, favorites, and custom
               lists in a tracker you can continue using.
             </p>
-            <div className="rounded-[14px] border border-white/12 bg-white/[0.04] px-4 py-3.5 text-sm leading-6 text-white/62">
+            <div className="rounded-[14px] border border-white/12 bg-white/[0.04] px-4 py-3.5 text-sm leading-6 text-white/60">
               <span className="font-bold text-white">TV Time closed on July 15, 2026.</span>{" "}
               New exports are no longer available. If you downloaded your GDPR ZIP
               or a TV Time Out export before then, you can still import it here.
@@ -230,7 +230,7 @@ export default function ImportTvTimePage() {
                     key={label}
                     className="flex items-center justify-between rounded-[10px] bg-white/[0.04] px-3 py-2.5"
                   >
-                    <span className="text-sm font-semibold text-white/58">
+                    <span className="text-sm font-semibold text-white/60">
                       {label}
                     </span>
                     <span className="display text-base text-white">
@@ -267,7 +267,7 @@ export default function ImportTvTimePage() {
             <h2 className="display mt-2 text-3xl text-white">
               Two ways to import your TV Time data.
             </h2>
-            <p className="mt-3 text-sm leading-7 text-white/58">
+            <p className="mt-3 text-sm leading-6 text-white/60">
               The official GDPR export is the simplest option. If you already
               used the TV Time Out browser extension, that ZIP works too.
             </p>
@@ -288,10 +288,10 @@ export default function ImportTvTimePage() {
                     </span>
                   </div>
                   <h3 className="display mt-5 text-xl text-white">{option.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/58">{option.copy}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/60">{option.copy}</p>
                   <ul className="mt-5 space-y-2.5">
                     {option.details.map((detail) => (
-                      <li key={detail} className="flex items-center gap-2.5 text-sm font-semibold text-white/62">
+                      <li key={detail} className="flex items-center gap-2.5 text-sm font-semibold text-white/60">
                         <HugeiconsIcon icon={Tick02Icon} className="size-4 shrink-0" style={{ color: "var(--accent-text)" }} />
                         {detail}
                       </li>
@@ -329,7 +329,7 @@ export default function ImportTvTimePage() {
                   <h3 className="display mt-4 text-lg text-white">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-white/58">
+                  <p className="mt-2 text-sm leading-6 text-white/60">
                     {feature.copy}
                   </p>
                 </div>
@@ -347,14 +347,14 @@ export default function ImportTvTimePage() {
               <h2 className="display mt-2 text-3xl text-white">
                 Your TV Time history is matched carefully.
               </h2>
-              <p className="mt-4 text-sm leading-7 text-white/62">
+              <p className="mt-4 text-sm leading-6 text-white/60">
                 TV Time exports TVDB and IMDb identifiers for many titles.
                 tvcask uses those identifiers first, then checks the title and
                 release year when the official export does not provide a usable
                 catalog ID. Matched entries become normal tvcask library data,
                 so you can keep tracking after the import.
               </p>
-              <p className="mt-3 text-sm leading-7 text-white/52">
+              <p className="mt-3 text-sm leading-6 text-white/55">
                 Catalogs are not identical. Some titles may remain
                 unmatched when the export is incomplete or the source catalogs
                 disagree. Those titles are skipped instead of being linked to
@@ -387,7 +387,7 @@ export default function ImportTvTimePage() {
                 <h3 className="display mt-4 text-lg text-white">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-white/58">
+                <p className="mt-2 text-sm leading-6 text-white/60">
                   {step.copy}
                 </p>
               </div>
@@ -404,12 +404,12 @@ export default function ImportTvTimePage() {
             <h2 className="display mt-4 text-2xl text-white">
               A TV Time alternative built around your history.
             </h2>
-            <p className="mt-3 text-sm leading-7 text-white/62">
+            <p className="mt-3 text-sm leading-6 text-white/60">
               Your imported TV Time data becomes working tvcask data: profile
               counts, episode progress, title details, lists, and continued
               tracking across the web app and the iPhone app.
             </p>
-            <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-white/58">
+            <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-white/60">
               <HugeiconsIcon icon={SquareLock01Icon}
                 className="size-4"
                 style={{ color: "var(--accent-text)" }}
@@ -432,7 +432,7 @@ export default function ImportTvTimePage() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/62">
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">
                     {faq.a}
                   </p>
                 </details>

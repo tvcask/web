@@ -110,7 +110,7 @@ export default function TvTimeAlternativesPage() {
       <MarketingHeader />
       <main className="mx-auto max-w-3xl px-5 pb-20 pt-12 sm:pt-16">
         <h1 className="display text-4xl leading-[1.05] text-white sm:text-5xl">TV Time alternatives compared</h1>
-        <p className="mt-5 text-lg leading-8 text-white/60">
+        <p className="mt-5 text-lg leading-7 text-white/60">
           TV Time closed on July 15, 2026. These four trackers can take your saved export. We make tvcask, so we have
           listed where it falls short too.
         </p>
