@@ -69,7 +69,9 @@ export function UpNextCard({
     onSuccess: (res) => {
       window.dispatchEvent(new Event(MARKED_EVENT));
       if (res.completed || res.nextEpisode == null) {
-        celebrate(item.title.title);
+        // Nothing left to watch either way, but caught up on a show that is
+        // still airing isn't the end of it. Only a finished show gets confetti.
+        if (res.completed) celebrate(item.title.title);
         onComplete?.(item.id);
         return;
       }

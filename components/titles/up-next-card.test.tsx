@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { UpNextCard } from "@/components/titles/up-next-card";
+import { MARKED_EVENT, UpNextCard } from "@/components/titles/up-next-card";
 import { celebrate } from "@/lib/celebrate";
 import { toast } from "@/lib/toast";
 import type { UserTitleWithTitle } from "@/lib/services/types";
@@ -56,6 +56,16 @@ describe("UpNextCard", () => {
     expect(celebrate).toHaveBeenCalledWith("Severance");
   });
 
+  it("removes the card without confetti when caught up on a show still airing", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ nextEpisode: null, completed: false })));
+    const { onComplete, button } = renderCard();
+
+    fireEvent.click(button);
+
+    await waitFor(() => expect(onComplete).toHaveBeenCalledWith("ut1"));
+    expect(celebrate).not.toHaveBeenCalled();
+  });
+
   it("keeps the card and reports the error when the request fails", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("Failed to fetch"); }));
     const { onComplete, button } = renderCard();
@@ -69,6 +79,8 @@ describe("UpNextCard", () => {
 
   it("keeps the card and reports the error when the API rejects the write", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: "internal error" }, { status: 500 })));
+    const marked = vi.fn();
+    window.addEventListener(MARKED_EVENT, marked);
     const { onComplete, button } = renderCard();
 
     fireEvent.click(button);
@@ -76,5 +88,8 @@ describe("UpNextCard", () => {
     await waitFor(() => expect(toast).toHaveBeenCalled());
     expect(celebrate).not.toHaveBeenCalled();
     expect(onComplete).not.toHaveBeenCalled();
+    // Nothing was saved, so nothing else on the page should refresh for it.
+    expect(marked).not.toHaveBeenCalled();
+    window.removeEventListener(MARKED_EVENT, marked);
   });
 });
