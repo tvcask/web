@@ -52,7 +52,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
       <section className="space-y-3">
         <h2 className="text-base font-extrabold text-white">Account summary</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {stats.map((stat) => <div key={stat.label} className="surface rounded-[14px] px-5 py-4"><p className="eyebrow">{stat.label}</p><p className="display mt-2 text-[22px] text-white">{stat.value.toLocaleString()}</p></div>)}
+          {stats.map((stat) => <div key={stat.label} className="surface rounded-[14px] px-5 py-4"><p className="eyebrow">{stat.label}</p><p className="display mt-2 text-2xl text-white">{stat.value.toLocaleString()}</p></div>)}
         </div>
       </section>
 
@@ -65,7 +65,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
         </div>
         <div className="surface overflow-x-auto rounded-[16px]">
           <table className="w-full min-w-[680px] text-left text-sm">
-            <thead className="border-b border-white/[0.07] text-[11px] font-extrabold uppercase tracking-[0.12em] text-white/35"><tr><th className="px-5 py-4">Date</th><th className="px-4 py-4">Status</th><th className="px-4 py-4">Titles</th><th className="px-4 py-4">Matched</th><th className="px-4 py-4">Episodes</th><th className="px-4 py-4">Lists</th></tr></thead>
+            <thead className="border-b border-white/[0.07] text-xxs font-extrabold uppercase tracking-[0.12em] text-white/35"><tr><th className="px-5 py-4">Date</th><th className="px-4 py-4">Status</th><th className="px-4 py-4">Titles</th><th className="px-4 py-4">Matched</th><th className="px-4 py-4">Episodes</th><th className="px-4 py-4">Lists</th></tr></thead>
             <tbody className="divide-y divide-white/[0.06]">
               {user.recentImports.map((item, index) => <tr key={`${item.createdAt}-${index}`}><td className="px-5 py-4 text-white/55">{formatDateTime(item.createdAt)}</td><td className="px-4 py-4 font-bold capitalize text-white/75">{item.status}</td><td className="px-4 py-4 text-white/60">{item.totalTitles}</td><td className="px-4 py-4 text-white/60">{item.matchedTitles}</td><td className="px-4 py-4 text-white/60">{item.watchedEpisodes}</td><td className="px-4 py-4 text-white/60">{item.importedLists}</td></tr>)}
               {user.recentImports.length === 0 ? <tr><td colSpan={6} className="px-5 py-10 text-center text-white/40">No imports.</td></tr> : null}

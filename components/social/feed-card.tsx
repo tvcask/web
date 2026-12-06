@@ -63,7 +63,7 @@ export function FeedCard({
         <Link href={`/app/u/${actor.username}`} className="shrink-0">
           <Avatar src={actor.avatarUrl} name={actor.name || actor.username} size={26} />
         </Link>
-        <p className="min-w-0 flex-1 truncate text-[13px] text-white/45">
+        <p className="min-w-0 flex-1 truncate text-meta text-white/45">
           <Link href={`/app/u/${actor.username}`} className="font-bold text-white/75 transition hover:text-white">
             {actor.name || actor.username}
           </Link>{" "}
@@ -82,7 +82,7 @@ export function FeedCard({
           />
         ) : null}
         {actor.rating ? (
-          <span className="flex shrink-0 items-center gap-1 text-[12px] font-bold text-white/70">
+          <span className="flex shrink-0 items-center gap-1 text-xs font-bold text-white/70">
             <HugeiconsIcon icon={StarIcon} size={13} strokeWidth={2.2} className="text-[var(--accent-text)]" />
             {actor.rating}
           </span>
@@ -120,7 +120,7 @@ function TitleArt({ item, returnTo, tracked }: { item: FeedItem; returnTo: strin
             />
             <h3 className="display truncate text-lg text-white sm:text-xl">{title.title}</h3>
           </div>
-          <p className="mt-1 text-[13px] font-semibold text-white/55">
+          <p className="mt-1 text-meta font-semibold text-white/55">
             {[title.year, isMovie ? "Movie" : "Show"].filter(Boolean).join(" · ")}
           </p>
         </div>
@@ -152,7 +152,7 @@ function ListArt({ list }: { list: NonNullable<FeedItem["list"]> }) {
           <HugeiconsIcon icon={Menu01Icon} size={17} strokeWidth={2} className="shrink-0 text-white/70" />
           <h3 className="display truncate text-lg text-white sm:text-xl">{list.name}</h3>
         </div>
-        <p className="mt-1 text-[13px] font-semibold text-white/55">
+        <p className="mt-1 text-meta font-semibold text-white/55">
           {list.itemCount} {list.itemCount === 1 ? "title" : "titles"}
         </p>
       </div>

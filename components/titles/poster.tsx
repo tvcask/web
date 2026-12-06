@@ -32,7 +32,7 @@ export function Poster({ src, title, alt = "", className }: { src?: string | nul
       style={{ background: FALLBACK_BACKGROUND }}
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
-      <span className="display relative line-clamp-3 text-[13px] leading-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+      <span className="display relative line-clamp-3 text-meta leading-tight text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
         {title}
       </span>
     </div>

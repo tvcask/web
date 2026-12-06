@@ -112,7 +112,7 @@ export default async function ProfilePage() {
           <div className="flex items-start justify-between">
             <div>
               <p className="eyebrow">Time watched</p>
-              <p className="display mt-1 text-[34px] leading-none text-white">
+              <p className="display mt-1 text-4xl leading-none text-white">
                 {duration(stats.tvTimeMinutes + stats.movieTimeMinutes)}
               </p>
             </div>
@@ -122,7 +122,7 @@ export default async function ProfilePage() {
             {statTiles.map((tile) => (
               <div key={tile.label} className="min-w-0">
                 <p className="eyebrow truncate">{tile.label}</p>
-                <p className="display mt-1 truncate text-[17px]" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
+                <p className="display mt-1 truncate text-lg" style={{ color: tile.accent ? "var(--accent-text)" : "#fff" }}>
                   {tile.value}
                 </p>
               </div>
@@ -167,8 +167,8 @@ function LibraryTile({ label, count, href }: { label: string; count: number; hre
     >
       <HugeiconsIcon icon={ArrowRight01Icon} className="size-5 self-end text-white/35 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
       <div>
-        <p className="display text-[28px] leading-none text-white">{count.toLocaleString()}</p>
-        <p className="mt-1.5 text-[14px] font-semibold text-white/55">{label}</p>
+        <p className="display text-3xl leading-none text-white">{count.toLocaleString()}</p>
+        <p className="mt-1.5 text-sm font-semibold text-white/55">{label}</p>
       </div>
     </Link>
   );
@@ -179,7 +179,7 @@ function ListsSection({ lists, total }: { lists: UserListDetail[]; total: number
     <section>
       <div className="mb-3 flex items-center gap-2">
         <h2 className="display text-lg text-white">Lists</h2>
-        <span className="rounded-full bg-white/8 px-2 py-0.5 text-[11px] font-bold text-white/45">{total}</span>
+        <span className="rounded-full bg-white/8 px-2 py-0.5 text-xxs font-bold text-white/45">{total}</span>
         <Link
           href="/app/lists/new"
           className="ml-auto grid size-8 place-items-center rounded-full border border-white/12 text-white/70 transition hover:bg-white/5 hover:text-white"

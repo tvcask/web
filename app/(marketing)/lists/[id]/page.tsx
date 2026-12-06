@@ -47,7 +47,7 @@ export default async function PublicListPage({ params }: Params) {
       </Link>
 
       <h1 className="display mt-6 break-words text-3xl leading-tight text-white">{list.name}</h1>
-      {list.description ? <p className="mt-3 break-words text-[15px] leading-6 text-white/70">{list.description}</p> : null}
+      {list.description ? <p className="mt-3 break-words text-body leading-6 text-white/70">{list.description}</p> : null}
       <p className="mt-2 text-xs font-semibold text-white/40">
         {list.itemCount.toLocaleString()} {list.itemCount === 1 ? "title" : "titles"}
       </p>
@@ -58,7 +58,7 @@ export default async function PublicListPage({ params }: Params) {
             <Link key={title.id} href={publicTitlePath(title)} className="lift min-w-0">
               <Poster src={title.posterUrl} title={title.title} alt={`${title.title} poster`} className="rounded-[12px]" />
               <p className="mt-2 truncate text-xs font-bold text-white/85">{title.title}</p>
-              {title.year ? <p className="text-[11px] text-white/40">{title.year}</p> : null}
+              {title.year ? <p className="text-xxs text-white/40">{title.year}</p> : null}
             </Link>
           ))}
         </div>

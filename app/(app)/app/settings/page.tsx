@@ -42,11 +42,11 @@ export default async function SettingsPage({
           <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3.5">
             <span className="truncate text-sm font-semibold text-white">{user?.email ?? "—"}</span>
             {user?.emailVerified ? (
-              <span className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: "rgba(224,169,96,0.12)", color: "var(--accent-text)" }}>
+              <span className="shrink-0 rounded-full px-2.5 py-1 text-xxs font-bold" style={{ background: "rgba(224,169,96,0.12)", color: "var(--accent-text)" }}>
                 Verified
               </span>
             ) : (
-              <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-[11px] font-bold text-white/50">Unverified</span>
+              <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xxs font-bold text-white/50">Unverified</span>
             )}
           </div>
           {!user?.emailVerified ? (
@@ -208,7 +208,7 @@ export default async function SettingsPage({
         </details>
       </Section>
 
-      <p className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-white/35">Version {version}</p>
+      <p className="mt-2 text-xxs font-semibold uppercase tracking-wider text-white/35">Version {version}</p>
     </div>
   );
 }
@@ -246,8 +246,8 @@ function Note({ tone, children }: { tone: "ok" | "err"; children: React.ReactNod
 function StatusRow({ label, value, bad = false, border = true }: { label: string; value: string; bad?: boolean; border?: boolean }) {
   return (
     <div className={`flex items-center justify-between px-4 py-3 ${border ? "border-b border-white/[0.06]" : ""}`}>
-      <span className="text-[13px] text-white/50">{label}</span>
-      <span className={`text-[13px] font-semibold ${bad ? "text-[#ef6d5a]" : "text-white"}`}>{value}</span>
+      <span className="text-meta text-white/50">{label}</span>
+      <span className={`text-meta font-semibold ${bad ? "text-[#ef6d5a]" : "text-white"}`}>{value}</span>
     </div>
   );
 }

@@ -80,15 +80,15 @@ export default async function PublicProfilePage({ params }: Params) {
               <ShareButton
                 path={publicPagePath(profile.username)}
                 title={`${profile.name} on ${site.displayName}`}
-                className="cask-focus inline-flex h-10 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-[13px] font-bold text-white backdrop-blur transition hover:bg-white/[0.14] active:scale-[0.97]"
+                className="cask-focus inline-flex h-10 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-meta font-bold text-white backdrop-blur transition hover:bg-white/[0.14] active:scale-[0.97]"
               />
             </div>
           </div>
-          <h1 className="display mt-3.5 break-words text-[30px] leading-tight text-white sm:mt-4 sm:text-[34px]">{profile.name}</h1>
-          <p className="mt-0.5 text-[15px] font-semibold text-white/45">@{profile.username}</p>
-          {profile.bio ? <p className="mt-3 max-w-[520px] break-words text-[15px] leading-6 text-white/75">{profile.bio}</p> : null}
+          <h1 className="display mt-3.5 break-words text-3xl leading-tight text-white sm:mt-4 sm:text-4xl">{profile.name}</h1>
+          <p className="mt-0.5 text-body font-semibold text-white/45">@{profile.username}</p>
+          {profile.bio ? <p className="mt-3 max-w-[520px] break-words text-body leading-6 text-white/75">{profile.bio}</p> : null}
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px]">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             {profile.lists.length > 0 ? (
               <span className="text-white/55">
                 <strong className="font-extrabold text-white">{profile.lists.length}</strong>{" "}
@@ -114,7 +114,7 @@ export default async function PublicProfilePage({ params }: Params) {
       </section>
 
       <section className="mt-10">
-        <h2 className="display mb-4 text-[20px] text-white">Lists</h2>
+        <h2 className="display mb-4 text-xl text-white">Lists</h2>
         {profile.lists.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             {profile.lists.map((list) => (
@@ -130,8 +130,8 @@ export default async function PublicProfilePage({ params }: Params) {
                 <PosterFan titles={list.titles.slice(0, 3)} className="flex h-[118px] sm:hidden" width={60} />
                 <PosterFan titles={list.titles.slice(0, 5)} className="hidden h-[150px] sm:flex" width={78} />
                 <div className="px-3.5 pb-3.5 pt-1.5 sm:px-4 sm:pb-4 sm:pt-2">
-                  <p className="line-clamp-2 text-[15px] font-extrabold leading-snug text-white sm:truncate sm:text-[16px]">{list.name}</p>
-                  <p className="mt-0.5 text-[13px] font-semibold text-white/45">
+                  <p className="line-clamp-2 text-body font-extrabold leading-snug text-white sm:truncate sm:text-base">{list.name}</p>
+                  <p className="mt-0.5 text-meta font-semibold text-white/45">
                     {list.itemCount.toLocaleString()} {list.itemCount === 1 ? "title" : "titles"}
                   </p>
                 </div>
@@ -139,7 +139,7 @@ export default async function PublicProfilePage({ params }: Params) {
             ))}
           </div>
         ) : (
-          <p className="surface rounded-[20px] p-6 text-[15px] text-white/50">No public lists yet.</p>
+          <p className="surface rounded-[20px] p-6 text-body text-white/50">No public lists yet.</p>
         )}
       </section>
     </PublicShell>

@@ -406,7 +406,7 @@ export function TitleDetailClient({
           {tracked ? (
             <button
               onClick={untrack}
-              className="accent-fill group flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-extrabold"
+              className="accent-fill group flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-body font-extrabold"
             >
               <HugeiconsIcon icon={Tick02Icon} className="size-5 group-hover:hidden" />
               <HugeiconsIcon icon={Cancel01Icon} className="hidden size-5 group-hover:block" />
@@ -416,7 +416,7 @@ export function TitleDetailClient({
           ) : (
             <button
               onClick={track}
-              className="accent-fill flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-[15px] font-extrabold"
+              className="accent-fill flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full text-body font-extrabold"
             >
               <HugeiconsIcon icon={PlusSignIcon} className="size-5" /> {isMovie ? "Add to watchlist" : "Track show"}
             </button>
@@ -445,14 +445,14 @@ export function TitleDetailClient({
           {hasRating ? (
             <div className="shrink-0 sm:min-w-24">
               <p className="display text-3xl text-white">{title.rating!.toFixed(1)}</p>
-              <p className="mt-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white/40">
+              <p className="mt-0.5 text-xxs font-extrabold uppercase tracking-[0.14em] text-white/40">
                 Rating{title.ratingCount ? ` · ${formatVotes(title.ratingCount)}` : ""}
               </p>
             </div>
           ) : null}
           {hasRating ? <div className="hidden h-12 w-px bg-white/10 sm:block" /> : null}
           <div className="min-w-0 flex-1">
-            <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white/45">
+            <p className="mb-2 text-xxs font-extrabold uppercase tracking-[0.12em] text-white/45">
               Where to watch in {regionName(regionCode)}
             </p>
             {providers.length > 0 ? (
@@ -465,7 +465,7 @@ export function TitleDetailClient({
               <p className="text-sm text-white/55">Not streaming in {regionName(regionCode)} right now.</p>
             )}
             <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[10px] text-white/30">{title.watchProviderAttribution || "Powered by JustWatch"}</p>
+              <p className="text-xxs text-white/30">{title.watchProviderAttribution || "Powered by JustWatch"}</p>
               <WatchAllLink href={`/app/titles/${title.id}/watch?fromTitle=1`} title={title.title} />
             </div>
           </div>
@@ -479,8 +479,8 @@ export function TitleDetailClient({
                 onClick={() => changeStatus(s.value)}
                 className={
                   status === s.value
-                    ? "accent-fill rounded-full px-4 py-2 text-[13px] font-bold"
-                    : "rounded-full bg-white/5 px-4 py-2 text-[13px] font-bold text-white/70 transition hover:text-white"
+                    ? "accent-fill rounded-full px-4 py-2 text-meta font-bold"
+                    : "rounded-full bg-white/5 px-4 py-2 text-meta font-bold text-white/70 transition hover:text-white"
                 }
               >
                 {s.label}
@@ -526,7 +526,7 @@ export function TitleDetailClient({
         {title.overview ? (
           <div>
             <h2 className="display mb-2 text-base text-white">About</h2>
-            <p className="text-[15px] leading-7 text-white/70">{title.overview}</p>
+            <p className="text-body leading-7 text-white/70">{title.overview}</p>
           </div>
         ) : null}
         </div> : null}
@@ -553,7 +553,7 @@ export function TitleDetailClient({
                     )}
                   </div>
                   <p className="mt-2 truncate text-xs font-bold text-white/80">{person.name}</p>
-                  {person.character ? <p className="mt-0.5 truncate text-[11px] text-white/40">{person.character}</p> : null}
+                  {person.character ? <p className="mt-0.5 truncate text-xxs text-white/40">{person.character}</p> : null}
                 </Link>
               ))}
             </div>
@@ -594,7 +594,7 @@ export function TitleDetailClient({
                     type="button"
                     aria-pressed={episodeFilter === value}
                     onClick={() => { setEpisodeFilter(value); setEpisodePages({}); }}
-                    className={`cask-focus rounded-full px-3.5 py-1.5 text-[13px] font-bold transition ${episodeFilter === value ? "accent-fill" : "text-white/60 hover:text-white"}`}
+                    className={`cask-focus rounded-full px-3.5 py-1.5 text-meta font-bold transition ${episodeFilter === value ? "accent-fill" : "text-white/60 hover:text-white"}`}
                   >
                     {label}
                   </button>
@@ -631,7 +631,7 @@ export function TitleDetailClient({
                             <button
                               onClick={() => toggleSeason(section.seasonNumber, aired, allWatched)}
                               disabled={aired.length === 0}
-                              className="cask-focus rounded-full bg-white/5 px-3 py-1 text-[11px] font-bold text-white/70 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                              className="cask-focus rounded-full bg-white/5 px-3 py-1 text-xxs font-bold text-white/70 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
                             >
                               {allWatched ? "Clear season" : "Mark season"}
                             </button>
@@ -730,7 +730,7 @@ export function TitleDetailClient({
           </section>
         ) : null}
 
-        <p className="mt-8 border-t border-white/[0.06] pt-4 text-[11px] leading-5 text-white/30">
+        <p className="mt-8 border-t border-white/[0.06] pt-4 text-xxs leading-5 text-white/30">
           Metadata and artwork from{" "}
           <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer" className="underline transition hover:text-white/55">
             TMDB

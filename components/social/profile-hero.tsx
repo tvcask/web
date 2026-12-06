@@ -57,7 +57,7 @@ export function ProfileHero({
             <Link
               href={levelHref}
               aria-label={`Level ${level}, see progress`}
-              className="absolute -bottom-1 -right-1 grid h-7 min-w-7 place-items-center rounded-full border-2 border-black px-1.5 text-[11px] font-extrabold transition hover:brightness-110"
+              className="absolute -bottom-1 -right-1 grid h-7 min-w-7 place-items-center rounded-full border-2 border-black px-1.5 text-xxs font-extrabold transition hover:brightness-110"
               style={{ backgroundColor: "#ca9a65", color: "#000000" }}
             >
               {level}
@@ -66,10 +66,10 @@ export function ProfileHero({
         </div>
 
         <div className="min-w-0">
-          <p className="display truncate text-[22px] leading-tight text-white sm:text-[26px]">{name}</p>
+          <p className="display truncate text-2xl leading-tight text-white sm:text-3xl">{name}</p>
           {username ? <p className="truncate text-sm font-semibold text-white/50">@{username}</p> : null}
           {counts ? (
-            <div className="mt-2 flex items-center gap-4 text-[13px] font-semibold text-white/70">
+            <div className="mt-2 flex items-center gap-4 text-meta font-semibold text-white/70">
               <Link href={`/app/u/${username}/followers`} className="transition hover:text-white">
                 <b className="text-white">{followerCount.toLocaleString()}</b>{" "}
                 {followerCount === 1 ? "Follower" : "Followers"}

@@ -44,11 +44,11 @@ export default async function ExplorePage({
           through the gap when stuck. */}
       <header className="mb-6">
         {following && !query ? (
-          <Link href="/app/explore" className="mb-2 inline-block text-[14px] font-bold text-white/50 transition hover:text-white">
+          <Link href="/app/explore" className="mb-2 inline-block text-sm font-bold text-white/50 transition hover:text-white">
             ‹ Explore
           </Link>
         ) : null}
-        <h1 className="display text-[34px] leading-tight text-white">{following && !query ? "From friends" : "Explore"}</h1>
+        <h1 className="display text-4xl leading-tight text-white">{following && !query ? "From friends" : "Explore"}</h1>
         {/* Desktop searches from the top nav. */}
         <div className="mt-4 md:hidden">
           <SearchBox initialQuery={query} size="md" className="w-full" />

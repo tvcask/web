@@ -45,7 +45,7 @@ export function BadgeGallery({ badges }: { badges: Badge[] }) {
                   aria-label={`${badge.name}. ${badge.earned ? "Earned" : "Locked"}. View badge details.`}
                 >
                   <BadgeMedallion badge={badge} size={72} />
-                  <span className={`mt-2.5 text-[13px] font-bold ${badge.earned ? "text-white" : "text-white/55"}`}>
+                  <span className={`mt-2.5 text-meta font-bold ${badge.earned ? "text-white" : "text-white/55"}`}>
                     {badge.name}
                   </span>
                 </button>
@@ -77,7 +77,7 @@ export function BadgeGallery({ badges }: { badges: Badge[] }) {
               <p className={`mt-2 text-xs font-bold uppercase tracking-[0.12em] ${selected.earned ? "text-[color:var(--accent-text)]" : "text-white/40"}`}>
                 {selected.earned ? "Earned" : "Locked"}
               </p>
-              <DrawerDescription id={`badge-${selected.key}-description`} className="mt-4 max-w-sm text-[15px] leading-6">
+              <DrawerDescription id={`badge-${selected.key}-description`} className="mt-4 max-w-sm text-body leading-6">
                 {selected.description}
               </DrawerDescription>
 

@@ -18,7 +18,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         >
           <Logo />
         </Link>
-        <p className="text-[11px] text-white/25">
+        <p className="text-xxs text-white/25">
           <a
             href="https://www.themoviedb.org/"
             target="_blank"

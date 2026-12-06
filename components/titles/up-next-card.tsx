@@ -109,18 +109,18 @@ export function UpNextCard({
       <div className={hero ? "flex items-center gap-4 px-5 sm:px-6" : "contents"}>
       <div className={hero ? "min-w-0 flex-1 py-5" : "min-w-0 flex-1 py-3.5"}>
         {hero ? (
-          <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.1em]" style={{ color: "var(--accent-text)" }}>
+          <p className="mb-1 text-xxs font-extrabold uppercase tracking-[0.1em]" style={{ color: "var(--accent-text)" }}>
             Up next
           </p>
         ) : null}
         <Link href={href} className="group flex max-w-full items-center gap-1">
-          <span className={hero ? "display truncate text-[24px] text-white" : "truncate text-[16.5px] font-extrabold text-white"}>
+          <span className={hero ? "display truncate text-2xl text-white" : "truncate text-lg font-extrabold text-white"}>
             {item.title.title}
           </span>
           <HugeiconsIcon icon={ArrowRight01Icon} className="size-4 shrink-0 text-white/35 transition group-hover:text-white/70" />
         </Link>
         <div className="mt-1.5 flex items-baseline gap-2">
-          <span className="flex items-baseline text-[15px] font-bold text-white/65">
+          <span className="flex items-baseline text-body font-bold text-white/65">
             S{pad(season)}&nbsp;|&nbsp;E
             <span className="relative inline-flex overflow-hidden">
               <AnimatePresence mode="popLayout" initial={false}>

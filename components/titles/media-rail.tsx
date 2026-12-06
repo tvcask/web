@@ -24,9 +24,9 @@ export function MediaRail({
     <section>
       {title ? (
       <div className="mb-3.5 flex items-baseline justify-between">
-        <h2 className="display text-[17px] text-white">{title}</h2>
+        <h2 className="display text-lg text-white">{title}</h2>
         {seeAllHref ? (
-          <Link href={seeAllHref} className="text-[13px] font-bold text-white/45 transition hover:text-white">
+          <Link href={seeAllHref} className="text-meta font-bold text-white/45 transition hover:text-white">
             See all
           </Link>
         ) : null}

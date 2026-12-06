@@ -36,7 +36,7 @@ export default function HomePage() {
               Track every show and movie, see what airs next, and pick up exactly where you left off.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button asChild className="h-12 px-6 text-[15px]">
+              <Button asChild className="h-12 px-6 text-body">
                 <Link href="/signup">
                   Get started <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" />
                 </Link>
@@ -83,10 +83,10 @@ export default function HomePage() {
               <h2 className="display text-balance text-3xl leading-[1.08] text-white md:text-[46px]">
                 Your watch history, inside ChatGPT.
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[17px] leading-7 text-white/55">
+              <p className="mx-auto mt-4 max-w-xl text-lg leading-7 text-white/55">
                 Connect tvcask, then ask what to watch next, where you left off, or how to sort your shows into lists.
               </p>
-              <Button asChild variant="secondary" className="mt-6 h-12 px-6 text-[15px]">
+              <Button asChild variant="secondary" className="mt-6 h-12 px-6 text-body">
                 <Link href="/ai">
                   Connect tvcask to ChatGPT <HugeiconsIcon icon={ArrowRight02Icon} className="size-4" />
                 </Link>

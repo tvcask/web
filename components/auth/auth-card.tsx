@@ -22,7 +22,7 @@ export function AuthCard({
           className="absolute inset-x-0 top-0 h-px"
           style={{ background: "linear-gradient(90deg, transparent, rgba(224,169,96,0.55), transparent)" }}
         />
-        <h1 className="display text-[26px] leading-tight text-white">{title}</h1>
+        <h1 className="display text-3xl leading-tight text-white">{title}</h1>
         {subtitle ? <p className="mt-2 text-sm leading-6 text-white/50">{subtitle}</p> : null}
         <div className="mt-6">{children}</div>
       </div>
@@ -47,7 +47,7 @@ export function Field({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor={htmlFor} className="text-[13px] font-semibold text-white/70">
+        <label htmlFor={htmlFor} className="text-meta font-semibold text-white/70">
           {label}
         </label>
         {hint}

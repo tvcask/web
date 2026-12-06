@@ -40,7 +40,7 @@ export function ProgressView({
           <div className="h-2.5 rounded-full" style={{ width: `${levelPct}%`, background: "var(--accent)" }} />
         </div>
         {own ? (
-          <p className="mt-3 text-[13px] font-medium text-white/55">
+          <p className="mt-3 text-meta font-medium text-white/55">
             Earn points by watching shows and movies, completing them, and creating lists.
           </p>
         ) : null}
@@ -56,7 +56,7 @@ export function ProgressView({
         <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]">
           <div className="h-2 rounded-full" style={{ width: `${badgePct}%`, background: "var(--accent)" }} />
         </div>
-        {own && closest ? <p className="text-[13px] font-medium text-white/55">Closest · {closest.name}</p> : null}
+        {own && closest ? <p className="text-meta font-medium text-white/55">Closest · {closest.name}</p> : null}
 
         <BadgeGallery badges={badges.badges} />
       </section>

@@ -45,10 +45,10 @@ export function FeaturedCarousel({ items }: { items: Featured[] }) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.1em]" style={{ color: "var(--accent-text)" }}>
+            <p className="text-xxs font-extrabold uppercase tracking-[0.1em]" style={{ color: "var(--accent-text)" }}>
               {label}
             </p>
-            <p className="display mt-1 line-clamp-2 text-[24px] leading-tight text-white sm:text-[28px]">{title.title}</p>
+            <p className="display mt-1 line-clamp-2 text-2xl leading-tight text-white sm:text-3xl">{title.title}</p>
           </div>
         </Link>
       ))}
@@ -63,7 +63,7 @@ export function GenreChips({ sections }: { sections: DiscoverSection[] }) {
         <Link
           key={section.kind}
           href={`/app/browse/${section.kind}`}
-          className="cask-focus shrink-0 rounded-full bg-white/[0.06] px-4 py-2.5 text-[14px] font-bold text-white ring-1 ring-white/[0.08] transition hover:bg-white/[0.11] active:scale-[0.97]"
+          className="cask-focus shrink-0 rounded-full bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/[0.08] transition hover:bg-white/[0.11] active:scale-[0.97]"
         >
           {section.title}
         </Link>
@@ -75,11 +75,11 @@ export function GenreChips({ sections }: { sections: DiscoverSection[] }) {
 export function SectionHeader({ title, href }: { title: string; href?: string }) {
   return (
     <div className="mb-3.5 flex items-baseline justify-between">
-      <h2 className="display text-[20px] text-white">{title}</h2>
+      <h2 className="display text-xl text-white">{title}</h2>
       {href ? (
         <Link
           href={href}
-          className="inline-flex items-center gap-0.5 text-[14px] font-extrabold transition hover:opacity-80"
+          className="inline-flex items-center gap-0.5 text-sm font-extrabold transition hover:opacity-80"
           style={{ color: "var(--accent-text)" }}
         >
           All
@@ -100,11 +100,11 @@ export function FriendsRail({ items }: { items: FeedItem[] }) {
   if (cards.length === 0) {
     return (
       <section className="surface rounded-[22px] p-6">
-        <h2 className="display text-[20px] text-white">From friends</h2>
-        <p className="mt-1.5 text-[14px] text-white/55">Follow a few people to see what they are watching.</p>
+        <h2 className="display text-xl text-white">From friends</h2>
+        <p className="mt-1.5 text-sm text-white/55">Follow a few people to see what they are watching.</p>
         <Link
           href="/app/people"
-          className="cask-focus mt-4 inline-flex rounded-full bg-white/[0.08] px-4 py-2.5 text-[14px] font-bold text-white transition hover:bg-white/[0.13] active:scale-[0.97]"
+          className="cask-focus mt-4 inline-flex rounded-full bg-white/[0.08] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/[0.13] active:scale-[0.97]"
         >
           Find people
         </Link>
@@ -132,10 +132,10 @@ export function FriendsRail({ items }: { items: FeedItem[] }) {
                   <img src={art} alt="" className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                 ) : null}
               </div>
-              <p className="mt-2.5 truncate text-[15px] font-extrabold text-white">{title.title}</p>
+              <p className="mt-2.5 truncate text-body font-extrabold text-white">{title.title}</p>
               <div className="mt-1 flex items-center gap-1.5">
                 <Avatar src={actor.avatarUrl} name={name} size={20} />
-                <p className="truncate text-[13px] text-white/55">
+                <p className="truncate text-meta text-white/55">
                   <span className="font-bold text-white/80">{name}</span> {activityLabel(actor)}
                 </p>
               </div>

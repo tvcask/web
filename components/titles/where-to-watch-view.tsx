@@ -15,7 +15,7 @@ function CountrySection({ match }: { match: Match }) {
   return (
     <section className="py-3">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h3 className="min-w-0 break-words text-[15px] font-bold text-white">
+        <h3 className="min-w-0 break-words text-body font-bold text-white">
           <span aria-hidden className="mr-2">{regionFlag(row.region)}</span>
           {row.name}
         </h3>
@@ -68,7 +68,7 @@ export function WhereToWatchView({
         <p className="mt-1.5 text-sm text-white/55">
           JustWatch doesn&apos;t list this title on any streaming service yet. That often changes after release.
         </p>
-        <p className="mt-6 text-[11px] text-white/30">{attribution}</p>
+        <p className="mt-6 text-xxs text-white/30">{attribution}</p>
       </div>
     );
   }
@@ -128,7 +128,7 @@ export function WhereToWatchView({
           ) : null}
         </>
       )}
-      <p className="mt-6 text-[11px] text-white/30">{attribution}</p>
+      <p className="mt-6 text-xxs text-white/30">{attribution}</p>
     </div>
   );
 }

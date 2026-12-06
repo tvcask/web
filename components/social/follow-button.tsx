@@ -17,7 +17,7 @@ export function FollowButton({ user, size = "sm" }: { user: UserCard; size?: "sm
         "inline-flex shrink-0 items-center justify-center rounded-full font-bold transition",
         // The large variant sits in the hero's action slot, so it matches the
         // width behaviour of Edit profile on the profile you own.
-        size === "lg" ? "h-10 w-full px-6 text-sm sm:w-auto" : "h-8 px-4 text-[13px]",
+        size === "lg" ? "h-10 w-full px-6 text-sm sm:w-auto" : "h-8 px-4 text-meta",
         // Follow is the action on offer, so it gets the filled treatment.
         // Already-following recedes to an outline that reads as undoable.
         following

@@ -34,7 +34,7 @@ export default async function EditProfilePage({
         <div className="flex items-center gap-4">
           <Avatar src={user?.avatarUrl} name={user?.name} size={72} className="ring-2 ring-white/10" />
           <div className="min-w-0 flex-1">
-            <label className="block text-[13px] font-semibold text-white/60">Avatar URL</label>
+            <label className="block text-meta font-semibold text-white/60">Avatar URL</label>
             <input
               name="avatarUrl"
               defaultValue={user?.avatarUrl ?? ""}
@@ -44,14 +44,14 @@ export default async function EditProfilePage({
           </div>
         </div>
 
-        <label className="mt-5 block text-[13px] font-semibold text-white/60">Display name</label>
+        <label className="mt-5 block text-meta font-semibold text-white/60">Display name</label>
         <input
           name="name"
           defaultValue={user?.name ?? ""}
           className="cask-focus mt-1.5 h-11 w-full rounded-[10px] bg-white/5 px-3.5 text-sm text-white outline-none"
         />
 
-        <label className="mt-5 block text-[13px] font-semibold text-white/60">Username</label>
+        <label className="mt-5 block text-meta font-semibold text-white/60">Username</label>
         <div className="mt-1.5 flex items-center rounded-[10px] bg-white/5 focus-within:ring-2 focus-within:ring-[color:var(--accent)]/35">
           <span className="pl-3.5 text-sm font-semibold text-white/40">@</span>
           <input
@@ -67,7 +67,7 @@ export default async function EditProfilePage({
         </p>
         {error === "username" ? <p className="mt-2 text-xs font-semibold text-[#ef6d5a]">That username is taken.</p> : null}
 
-        <label htmlFor="bio" className="mt-5 block text-[13px] font-semibold text-white/60">Bio</label>
+        <label htmlFor="bio" className="mt-5 block text-meta font-semibold text-white/60">Bio</label>
         <textarea
           id="bio"
           name="bio"
@@ -80,15 +80,15 @@ export default async function EditProfilePage({
 
         <div className="mt-5 grid gap-x-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="instagram" className="block text-[13px] font-semibold text-white/60">Instagram</label>
+            <label htmlFor="instagram" className="block text-meta font-semibold text-white/60">Instagram</label>
             <input id="instagram" name="instagram" defaultValue={user?.instagram ?? ""} placeholder="username" className={INPUT_CLASS} />
           </div>
           <div className="mt-5 sm:mt-0">
-            <label htmlFor="letterboxd" className="block text-[13px] font-semibold text-white/60">Letterboxd</label>
+            <label htmlFor="letterboxd" className="block text-meta font-semibold text-white/60">Letterboxd</label>
             <input id="letterboxd" name="letterboxd" defaultValue={user?.letterboxd ?? ""} placeholder="username" className={INPUT_CLASS} />
           </div>
         </div>
-        <label htmlFor="website" className="mt-5 block text-[13px] font-semibold text-white/60">Website</label>
+        <label htmlFor="website" className="mt-5 block text-meta font-semibold text-white/60">Website</label>
         <input id="website" name="website" defaultValue={user?.website ?? ""} placeholder="https://…" className={INPUT_CLASS} />
         <p className="mt-1.5 text-xs text-white/35">Your bio and links only appear on your public page.</p>
 

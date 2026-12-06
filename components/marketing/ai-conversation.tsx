@@ -10,7 +10,7 @@ const SORTED = [
 export function AiConversation() {
   return (
     <figure className="min-w-0">
-      <blockquote className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[16px] bg-white/[0.06] px-4 py-3 text-[15px] leading-6 text-white/85">
+      <blockquote className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[16px] bg-white/[0.06] px-4 py-3 text-body leading-6 text-white/85">
         <span className="text-xs font-bold text-white/45">In ChatGPT</span>
         <span className="min-w-0">Look at my tvcask library and tell me which shows belong in my custom lists.</span>
       </blockquote>
@@ -18,7 +18,7 @@ export function AiConversation() {
         {SORTED.map((show) => (
           <li key={show.title} className="min-w-0 sm:even:translate-y-4">
             <Poster src={show.poster} title={show.title} alt={`${show.title} poster`} className="rounded-[12px] ring-1 ring-white/10" />
-            <p className="mt-2.5 text-[13px] font-bold leading-snug" style={{ color: "var(--accent-text)" }}>{show.list}</p>
+            <p className="mt-2.5 text-meta font-bold leading-snug" style={{ color: "var(--accent-text)" }}>{show.list}</p>
             <p className="mt-0.5 truncate text-xs text-white/45">{show.title}</p>
           </li>
         ))}

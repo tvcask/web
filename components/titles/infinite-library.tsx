@@ -176,14 +176,14 @@ function ShowList({
 
       {alsoWatching.length > 0 ? (
         <>
-          <h2 className="display mb-3 mt-8 text-[24px] text-white">Also watching</h2>
+          <h2 className="display mb-3 mt-8 text-2xl text-white">Also watching</h2>
           <div className="flex flex-col gap-3">{group(alsoWatching)}</div>
         </>
       ) : null}
 
       {stale.length > 0 ? (
         <>
-          <h2 className="display mb-3 mt-8 text-[24px] text-white">Haven&apos;t watched for a while</h2>
+          <h2 className="display mb-3 mt-8 text-2xl text-white">Haven&apos;t watched for a while</h2>
           <div className="flex flex-col gap-3">{group(stale)}</div>
         </>
       ) : null}
@@ -209,7 +209,7 @@ function CheckHint() {
   }, []);
   if (!show) return null;
   return (
-    <p className="mt-3 flex items-center gap-2 px-1 text-[14px] font-medium text-white/60">
+    <p className="mt-3 flex items-center gap-2 px-1 text-sm font-medium text-white/60">
       <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-[18px] shrink-0" style={{ color: "var(--accent-text)" }} />
       Finished an episode? Mark it with the circle.
     </p>
@@ -233,8 +233,8 @@ function MovieRow({
         <Poster src={item.title.posterUrl} title={item.title.title} className="h-full rounded-none" />
       </Link>
       <Link href={href} className="min-w-0 flex-1 py-3.5">
-        <p className="truncate text-[16px] font-extrabold text-white">{item.title.title}</p>
-        <p className="mt-0.5 text-[13px] font-medium text-white/50">{item.title.year ?? "Movie"}</p>
+        <p className="truncate text-base font-extrabold text-white">{item.title.title}</p>
+        <p className="mt-0.5 text-meta font-medium text-white/50">{item.title.year ?? "Movie"}</p>
       </Link>
       {item.status === "completed" ? (
         <span className="grid size-8 shrink-0 place-items-center rounded-full" style={{ background: "var(--accent)", color: "var(--on-accent)" }}>

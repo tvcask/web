@@ -149,13 +149,13 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
                 <p className="mt-2.5 text-sm text-white/55">Not streaming in {regionName(detail.watchRegion || "US")} right now.</p>
               )}
               <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[11px] text-white/30">{detail.watchProviderAttribution || "Powered by JustWatch"}</p>
+                <p className="text-xxs text-white/30">{detail.watchProviderAttribution || "Powered by JustWatch"}</p>
                 <WatchAllLink href={`/titles/${detail.id}/watch`} title={detail.title} />
               </div>
             </div>
 
             {detail.overview ? (
-              <p className="mt-6 max-w-2xl text-[15px] leading-relaxed text-white/70">{detail.overview}</p>
+              <p className="mt-6 max-w-2xl text-body leading-relaxed text-white/70">{detail.overview}</p>
             ) : null}
           </div>
         </section>
@@ -172,8 +172,8 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
                         <Image src={member.profileUrl} alt={member.name} fill sizes="92px" className="object-cover" />
                       ) : null}
                     </div>
-                    <p className="mt-2 text-[13px] font-semibold leading-tight text-white/85">{member.name}</p>
-                    {member.character ? <p className="mt-0.5 text-[11px] leading-tight text-white/40">{member.character}</p> : null}
+                    <p className="mt-2 text-meta font-semibold leading-tight text-white/85">{member.name}</p>
+                    {member.character ? <p className="mt-0.5 text-xxs leading-tight text-white/40">{member.character}</p> : null}
                   </Link>
                 </li>
               ))}
@@ -195,7 +195,7 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
                     {episode.stillUrl ? <Image src={episode.stillUrl} alt="" fill sizes="96px" className="object-cover" /> : null}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] font-extrabold text-[var(--accent-text)]">S{episode.seasonNumber} · E{episode.episodeNumber}</p>
+                    <p className="text-xxs font-extrabold text-[var(--accent-text)]">S{episode.seasonNumber} · E{episode.episodeNumber}</p>
                     <p className="mt-1 truncate text-sm font-bold text-white/80 transition group-hover:text-white">{episode.name || "Episode details"}</p>
                   </div>
                 </Link>
@@ -217,7 +217,7 @@ export async function PublicTitleRoute({ kind, slug }: { kind: TitleKind; slug: 
               {related.slice(0, 12).map((item) => (
                 <Link key={item.id} href={publicTitlePath(item)} className="lift w-[116px] shrink-0">
                   <Poster src={item.posterUrl} title={item.title} alt={`${item.title} poster`} className="rounded-[12px]" />
-                  <p className="mt-2 truncate text-[13px] font-bold text-white/85">{item.title}</p>
+                  <p className="mt-2 truncate text-meta font-bold text-white/85">{item.title}</p>
                   {item.year ? <p className="mt-0.5 text-xs text-white/40">{item.year}</p> : null}
                 </Link>
               ))}

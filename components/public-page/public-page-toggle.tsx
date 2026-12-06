@@ -62,7 +62,7 @@ export function PublicPageToggle({
           <ShareButton
             path={publicPagePath(username)}
             title={name}
-            className="cask-focus inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-white/5 px-3.5 text-[13px] font-bold text-white/80 transition hover:bg-white/10 hover:text-white"
+            className="cask-focus inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-white/5 px-3.5 text-meta font-bold text-white/80 transition hover:bg-white/10 hover:text-white"
           />
         </div>
       ) : null}

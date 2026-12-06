@@ -123,12 +123,12 @@ function DecadeChart({ items }: { items: { decade: number; count: number }[] }) 
     <div className="mt-6 flex h-44 items-end gap-3 sm:gap-5">
       {selected.map((item) => (
         <div key={item.decade} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
-          <span className="mb-2 text-[11px] font-bold text-white/45">{item.count.toLocaleString()}</span>
+          <span className="mb-2 text-xxs font-bold text-white/45">{item.count.toLocaleString()}</span>
           <div
             className="w-full max-w-14 rounded-t-[8px] bg-gradient-to-t from-[#9f673d] to-[color:var(--accent)]"
             style={{ height: `${Math.max(8, (item.count / max) * 118)}px` }}
           />
-          <span className="mt-2 text-[11px] font-semibold text-white/45">{String(item.decade).slice(2)}s</span>
+          <span className="mt-2 text-xxs font-semibold text-white/45">{String(item.decade).slice(2)}s</span>
         </div>
       ))}
     </div>
