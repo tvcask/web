@@ -1,5 +1,66 @@
 # Changelog
 
+## [0.12.0](https://github.com/tvcask/web/compare/tvcask-web-v0.11.0...tvcask-web-v0.12.0) (2026-12-06)
+
+
+### Features
+
+* add public profile and list pages ([e875c2e](https://github.com/tvcask/web/commit/e875c2e2ebc413d8349e9a401db63629d20b554c))
+* add public profile and list pages ([5b4746e](https://github.com/tvcask/web/commit/5b4746e4c41551309380a69e1661c20d84e853e1))
+* **auth:** the app's poster wall on sign-in, split screen on desktop ([cbdce02](https://github.com/tvcask/web/commit/cbdce02478c7f5cc76810d458b6defaa804e287b))
+* **auth:** the app's poster wall on sign-in, split screen on desktop ([8a60881](https://github.com/tvcask/web/commit/8a6088183ff2e20204c2b3d2327e5698ce1281a9))
+* **explore:** featured carousel, genre chips and friends rail like the iPhone app ([6f01754](https://github.com/tvcask/web/commit/6f01754df3d6c4857409bff311b00f7913c886e2))
+* **explore:** featured carousel, genre chips and friends rail like the iPhone app ([81a13a3](https://github.com/tvcask/web/commit/81a13a3c1754c3c8cdb37984150062c043a150cd))
+* **lists:** separate copy link from copy as text ([6e12572](https://github.com/tvcask/web/commit/6e125727b4a94c6894c32410f39e6a95c4858fd3))
+* **marketing:** add AI section to landing page ([f39f7e2](https://github.com/tvcask/web/commit/f39f7e269a9c8e37b1f8bcac875bcfddd9b5ce98))
+* **marketing:** add AI section to landing page ([3494597](https://github.com/tvcask/web/commit/34945973ac5947b9a02c7c505c3a1ff681da1ccb))
+* **marketing:** add ChatGPT connection page ([a0d74d7](https://github.com/tvcask/web/commit/a0d74d7c80157b1152cc591d18aca4d6f867d3e3))
+* **marketing:** add ChatGPT connection page ([a9cf85f](https://github.com/tvcask/web/commit/a9cf85f4d1cffea0594e2dc8a55f18a6f94d4810))
+* **marketing:** add TV Time alternatives comparison page ([d9aab6d](https://github.com/tvcask/web/commit/d9aab6dd8de6cf2074cccf913286cfda0386b488))
+* **marketing:** add TV Time alternatives comparison page ([8f0ab65](https://github.com/tvcask/web/commit/8f0ab6514a2b7fd0542b71ffeae0cc41c5512b42))
+* **marketing:** center AI section with a clear headline and button ([3638e97](https://github.com/tvcask/web/commit/3638e97b67033b3e3c2a2006823822a9fe337705))
+* **marketing:** open the ChatGPT page with setup steps ([3baae72](https://github.com/tvcask/web/commit/3baae72a16144f717a8b99f1bfe32932915b3aeb))
+* **marketing:** open the ChatGPT page with setup steps ([9cab11d](https://github.com/tvcask/web/commit/9cab11da34a02a4444d9562e715545f99d7e55af))
+* **marketing:** rebuild AI section around real posters ([e15bdf4](https://github.com/tvcask/web/commit/e15bdf4392957e85d7a1e8dc4c8294a2c3017f1b))
+* **marketing:** use a mix of genres in AI section ([56efc89](https://github.com/tvcask/web/commit/56efc89d8892cf872392ab8e62f7a66cb7acbdc5))
+* **people:** known-for rail, art header and full-width detail pages on phones ([ac5e646](https://github.com/tvcask/web/commit/ac5e646c002708026934511d3067b3e460a21494))
+* **people:** known-for rail, art header and full-width detail pages on phones ([9e02754](https://github.com/tvcask/web/commit/9e02754d97f20de74283c52df598f868d62fee2b))
+* **public-page:** cover hero, poster-fan list grid and a join card ([9e76c51](https://github.com/tvcask/web/commit/9e76c510d96266e1c5b244646736941b81b96dc0))
+* **public-page:** cover hero, poster-fan list grid and a join card ([ea7924b](https://github.com/tvcask/web/commit/ea7924b2eb578cf3b035629d690f734e75cf85f0))
+* **public-page:** edge-to-edge cover and two-column lists on phones ([b80e82d](https://github.com/tvcask/web/commit/b80e82daf28b7aff1f935e6258326ab5a82dac3a))
+* **public-page:** quiet tvcask watermark instead of the join card and legal footer ([f761228](https://github.com/tvcask/web/commit/f761228e7d96ad0822c35b6eadcdb6f3e42f0587))
+* **public-page:** quiet tvcask watermark instead of the join card and legal footer ([2ce9557](https://github.com/tvcask/web/commit/2ce95579db5a34467da310e964ff38e64dbde6cb))
+* **public:** redesign title and actor pages with cacheable readable urls ([f7b67fa](https://github.com/tvcask/web/commit/f7b67fa56689aeaa0457d5311e31e938afe9a201))
+* **public:** redesign title and actor pages with cacheable readable urls ([904f1f3](https://github.com/tvcask/web/commit/904f1f3ae5031f4f493b377a6cdae128b5234bc4))
+* **settings:** save region on change and show the full email ([4f6046b](https://github.com/tvcask/web/commit/4f6046b0d10f02c84cae65049c832621085de0a4))
+* **settings:** save region on change and show the full email ([9dcdf6c](https://github.com/tvcask/web/commit/9dcdf6ce6cf6b38f40b28b2b6b675dd69c9b5c7f))
+* **shows,profile:** up next hero card, level ring and headline stat like the iPhone app ([dd81398](https://github.com/tvcask/web/commit/dd813984850355012ef12e227860e7a018ca2f1f))
+* **shows,profile:** up next hero, level ring and headline stat like the iPhone app ([3901613](https://github.com/tvcask/web/commit/390161394bd59bf0ad287ddbfbf390e12f4742cd))
+* **theme:** share the iPhone app's type scale on the web ([39adafb](https://github.com/tvcask/web/commit/39adafbaadd802296c57f596abef7756f4edca1e))
+* **theme:** share the iPhone app's type scale on the web ([dbc81d1](https://github.com/tvcask/web/commit/dbc81d138aaf4cb979149a51bf9dffb4c40d7222))
+* **title:** app-style actions with a status menu, full-width page on phones ([3db75e3](https://github.com/tvcask/web/commit/3db75e342f1dd212f072c926d0bd77fbd50c956b))
+* **title:** app-style actions with a status menu, full-width page on phones ([52d00cc](https://github.com/tvcask/web/commit/52d00cc3020bf9d2f2637a9d8ba496e2ecb6a8b7))
+* **titles:** add all-countries Where to watch view ([c9ccd28](https://github.com/tvcask/web/commit/c9ccd289d96482433282ad730e024c177bbd34f9))
+
+
+### Bug Fixes
+
+* **marketing:** make the ChatGPT connection clear on landing ([2b75e50](https://github.com/tvcask/web/commit/2b75e50ce457a371f95f4896d9e68c4a2a59e0bf))
+* organize long shows and library by progress ([e911461](https://github.com/tvcask/web/commit/e9114610799a1eec57fa6d19850a173883c73353))
+* organize long shows and library by progress ([795fd12](https://github.com/tvcask/web/commit/795fd124407406d0f142f014513c71fba4cfd224))
+* polish detail drawer, actor page and lists ([368f384](https://github.com/tvcask/web/commit/368f384e60560d61f11f3951758bf0b905ab99b5))
+* reopen detail drawer after a full page load ([8396876](https://github.com/tvcask/web/commit/8396876379d6bf72300021a4ac4a03d9227198ef))
+* **up-next:** don't celebrate when marking the next episode fails ([532fce9](https://github.com/tvcask/web/commit/532fce9df9f675211c1c155c07d558ed97b389dd))
+* **up-next:** no confetti when only caught up on a show still airing ([3819235](https://github.com/tvcask/web/commit/3819235b06b1b6e827c3302590d04251d20c18ed))
+
+
+### Performance Improvements
+
+* **marketing:** serve homepage screenshots as WebP ([b715037](https://github.com/tvcask/web/commit/b715037af48cf4b65dbb479fbb4dc601250a4b66))
+* **marketing:** serve homepage screenshots as WebP ([97c1748](https://github.com/tvcask/web/commit/97c1748e05403e00e7d2c75ebfb1bd7798579dca))
+* **web:** size TMDB images to the screen and cut request waterfalls ([8961d6f](https://github.com/tvcask/web/commit/8961d6f3822ef2aade82abcd50b3a90b28e1dc4b))
+* **web:** size TMDB images to the screen and cut request waterfalls ([880e4c2](https://github.com/tvcask/web/commit/880e4c2e082ae250dcb2271865a1ec867648612a))
+
 ## [0.11.0](https://github.com/tvcask/web/compare/tvcask-web-v0.10.0...tvcask-web-v0.11.0) (2026-10-29)
 
 
