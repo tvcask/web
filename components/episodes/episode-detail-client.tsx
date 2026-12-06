@@ -5,7 +5,7 @@ import { ArrowLeft01Icon, ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-f
 import { useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 import { useMemo, useState } from "react";
 
 import { Poster } from "@/components/titles/poster";
@@ -38,7 +38,6 @@ export function EpisodeDetailClient({
   returnTo?: string;
   initial?: EpisodeTracking;
 }) {
-  const router = useRouter();
   const inDrawer = useInDetailDrawer();
   const queryClient = useQueryClient();
   const [selectedId, setSelectedId] = useState(episodeId);
@@ -123,10 +122,6 @@ export function EpisodeDetailClient({
       <div key={episode.id} className="episode-detail-enter px-5 pb-10 sm:px-8">
         {fromTitle && inDrawer ? (
           <div className="h-4" />
-        ) : fromTitle && mode === "app" ? (
-          <button type="button" onClick={() => router.back()} className="group mx-auto -mt-4 mb-5 flex max-w-[90%] items-center gap-2 rounded-full bg-[#0a0a0c] px-3 py-2 text-sm font-bold text-white/65 ring-1 ring-white/10 transition hover:text-white">
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4 transition-transform group-hover:-translate-x-0.5" /> Back to {title.title}
-          </button>
         ) : (
           <Link href={showHref} replace={mode === "app"} className="group mx-auto -mt-4 mb-5 flex max-w-[90%] items-center justify-center gap-2 rounded-full bg-[#0a0a0c] px-3 py-2 ring-1 ring-white/10">
             <Poster src={title.posterUrl} title={title.title} className="h-10 w-7 rounded-[5px]" sizes="28px" />
