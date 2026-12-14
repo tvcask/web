@@ -1,7 +1,7 @@
 "use client";
 
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Share01Icon } from "@hugeicons/core-free-icons";
+import { Link01Icon, Share01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 
@@ -16,7 +16,9 @@ export type ShareBlocker =
   | { title: string; message: string; confirmLabel: string; confirm: () => Promise<void> }
   | { title: string; message: string; href: string; hrefLabel: string };
 
-async function shareLink(path: string, title: string) {
+// Resolves true once the link is on the clipboard, so the button can say so itself.
+// The toaster only lives in the app shell, and the public page has none.
+async function shareLink(path: string, title: string): Promise<boolean> {
   const url = `${window.location.origin}${path}`;
   // The share sheet is for phones. On desktop it's an odd detour from just copying.
   if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
@@ -25,13 +27,14 @@ async function shareLink(path: string, title: string) {
     } catch {
       // Closing the sheet rejects too, and isn't an error worth mentioning.
     }
-    return;
+    return false;
   }
   try {
     await navigator.clipboard.writeText(url);
-    toast("Link copied");
+    return true;
   } catch {
     toast("Couldn't copy the link. Try again.");
+    return false;
   }
 }
 
@@ -50,6 +53,16 @@ export function ShareButton({
 }) {
   const [promptOpen, setPromptOpen] = useState(false);
   const [saving, startSaving] = useTransition();
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+  const iconSize = iconOnly ? "size-[18px]" : "size-4";
+  const share = async () => {
+    if (await shareLink(path, title)) setCopied(true);
+  };
   // Icon-only buttons name what a click will do. The server can't tell a phone
   // from a desktop, so this settles after hydration.
   const [iconLabel, setIconLabel] = useState("Share");
@@ -61,21 +74,34 @@ export function ShareButton({
     <>
       <button
         type="button"
-        onClick={() => (blocker ? setPromptOpen(true) : shareLink(path, title))}
+        onClick={() => (blocker ? setPromptOpen(true) : share())}
         className={className}
-        aria-label={iconOnly ? iconLabel : undefined}
-        title={iconOnly ? iconLabel : undefined}
+        aria-label={iconOnly ? (copied ? "Copied" : iconLabel) : undefined}
+        title={iconOnly ? (copied ? "Copied" : iconLabel) : undefined}
       >
-        <HugeiconsIcon icon={Share01Icon} className={iconOnly ? "size-[18px]" : "size-4"} />
-        {/* Named for what it does: phones get the share sheet, desktops a copied link.
+        {/* Drawn for what it does: phones get the share sheet, desktops a copied link.
             In CSS rather than state so the server and client render the same thing. */}
-        {iconOnly ? null : (
+        {copied ? (
+          <HugeiconsIcon icon={Tick02Icon} className={iconSize} />
+        ) : (
+          <>
+            <HugeiconsIcon icon={Link01Icon} className={`${iconSize} pointer-coarse:hidden`} />
+            <HugeiconsIcon icon={Share01Icon} className={`${iconSize} hidden pointer-coarse:block`} />
+          </>
+        )}
+        {iconOnly ? null : copied ? (
+          <span>Copied</span>
+        ) : (
           <>
             <span className="pointer-coarse:hidden">Copy link</span>
             <span className="hidden pointer-coarse:inline">Share</span>
           </>
         )}
       </button>
+      {/* Screen readers hear the copy too: the label change alone isn't announced. */}
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Link copied" : ""}
+      </span>
 
       {blocker ? (
         <Drawer open={promptOpen} onOpenChange={setPromptOpen}>
@@ -100,7 +126,7 @@ export function ShareButton({
                         return;
                       }
                       setPromptOpen(false);
-                      await shareLink(path, title);
+                      await share();
                     })
                   }
                   className="accent-fill rounded-full px-4 py-3 font-bold disabled:opacity-60"
