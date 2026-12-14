@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.13.0](https://github.com/tvcask/web/compare/tvcask-web-v0.12.0...tvcask-web-v0.13.0) (2026-12-14)
+
+
+### Features
+
+* **explore:** face and name of the favourite under each poster in With people you love ([660bf32](https://github.com/tvcask/web/commit/660bf325dc091307f2d863badcf9636c6661a77c))
+* **explore:** face and name of the favourite under each poster, like From friends ([5e8f447](https://github.com/tvcask/web/commit/5e8f44783f3787e875cd9aa81a1efb8f5283dc03))
+* **explore:** say which favourite is in each title of With people you love ([6c8b018](https://github.com/tvcask/web/commit/6c8b018a1ecea42ea06fdacfea6b93db0ee9be2e))
+* **explore:** say which favourite is in each title of With people you love ([0f5aa18](https://github.com/tvcask/web/commit/0f5aa1822c1dd56f52e74b199f2df10d173fd9fb))
+* **public-page:** favourite shows, movies and people, with an eye on each profile section to hide it ([2c214b9](https://github.com/tvcask/web/commit/2c214b972407fb173c2c29d02acdb4355e59e9de))
+* **public-page:** favourite shows, movies and people, with an eye on each profile section to hide it ([91dac82](https://github.com/tvcask/web/commit/91dac822aa017a9b1bf06f735ad88bbbbb55894c))
+* **public-page:** share /[@handle](https://github.com/handle) links, and redirect old /u/handle ones ([98a325a](https://github.com/tvcask/web/commit/98a325afa320a09542c5d6dc09587c36b9f32708))
+* **public-page:** share /[@handle](https://github.com/handle) links, and redirect old /u/handle ones ([7359f44](https://github.com/tvcask/web/commit/7359f44961fe79a4b08eb27f3e91684c7090e394))
+
+
+### Bug Fixes
+
+* **public-page:** bigger favourite portraits on desktop, and stop lifted cards clipping in scrolling rows ([fdc0e14](https://github.com/tvcask/web/commit/fdc0e141e96d79d31b1ba42049e004487b33c193))
+* **public-page:** bigger favourite portraits on desktop, and stop lifted cards clipping in scrolling rows ([51053a2](https://github.com/tvcask/web/commit/51053a2fe556411f905268b1f5944cba5d935383))
+* **public-page:** quiet share icon in the cover corner on every screen ([7f9c645](https://github.com/tvcask/web/commit/7f9c6455c242159d7fd63bfbb9673d8d9dc66895))
+* **public-page:** quiet share icon in the cover corner on every screen ([92ee1a1](https://github.com/tvcask/web/commit/92ee1a160d530044fc0407f64f28178e4142aa14))
+* **share:** link icon on desktop and a copied check right on the button ([376c463](https://github.com/tvcask/web/commit/376c46318d0ab0d2cabe746169570edb6192d5f2))
+* **share:** link icon on desktop and a copied check right on the button ([a102190](https://github.com/tvcask/web/commit/a102190cb3d0cd0f1db49bccef9982c29cd743ee))
+
 ## [0.12.0](https://github.com/tvcask/web/compare/tvcask-web-v0.11.0...tvcask-web-v0.12.0) (2026-12-14)
 
 
