@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
     imageSizes: [92, 154, 185, 300, 342, 500],
     deviceSizes: [780, 1280]
   },
+  // Public pages live at /@handle, the way the handle is shown. A folder can't
+  // start with @ in the app router (that's a parallel route slot), so the page
+  // stays at /u/[handle] and is served from /@handle. Links already shared as
+  // /u/handle redirect: redirects run on the incoming URL only, so the rewrite
+  // below never loops back through them.
+  async redirects() {
+    return [{ source: "/u/:handle", destination: "/@:handle", permanent: true }];
+  },
+  async rewrites() {
+    return [{ source: "/@:handle", destination: "/u/:handle" }];
+  },
   experimental: {
     serverActions: {
       bodySizeLimit: "8mb"
