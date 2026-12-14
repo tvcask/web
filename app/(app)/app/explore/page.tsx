@@ -139,7 +139,13 @@ function DiscoverBody({
       </div>
       {rails.slice(0, 1).map(rail)}
       <FriendsRail items={feed} />
-      <MediaRail title="With people you love" items={peopleTitles} trackedTitleIds={trackedTitleIds} returnTo="/app/explore" />
+      <MediaRail
+        title="With people you love"
+        items={peopleTitles}
+        trackedTitleIds={trackedTitleIds}
+        returnTo="/app/explore"
+        captionById={Object.fromEntries(peopleTitles.map((t) => [t.id, `with ${t.with.name}`]))}
+      />
       {rails.slice(1).map(rail)}
     </div>
   );
