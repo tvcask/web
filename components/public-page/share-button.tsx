@@ -3,7 +3,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Share01Icon } from "@hugeicons/core-free-icons";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { toast } from "@/lib/toast";
@@ -50,6 +50,12 @@ export function ShareButton({
 }) {
   const [promptOpen, setPromptOpen] = useState(false);
   const [saving, startSaving] = useTransition();
+  // Icon-only buttons name what a click will do. The server can't tell a phone
+  // from a desktop, so this settles after hydration.
+  const [iconLabel, setIconLabel] = useState("Share");
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: coarse)").matches) setIconLabel("Copy link");
+  }, []);
 
   return (
     <>
@@ -57,8 +63,8 @@ export function ShareButton({
         type="button"
         onClick={() => (blocker ? setPromptOpen(true) : shareLink(path, title))}
         className={className}
-        aria-label={iconOnly ? "Share" : undefined}
-        title={iconOnly ? "Share" : undefined}
+        aria-label={iconOnly ? iconLabel : undefined}
+        title={iconOnly ? iconLabel : undefined}
       >
         <HugeiconsIcon icon={Share01Icon} className={iconOnly ? "size-[18px]" : "size-4"} />
         {/* Named for what it does: phones get the share sheet, desktops a copied link.

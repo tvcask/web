@@ -67,27 +67,18 @@ export default async function PublicProfilePage({ params }: Params) {
           />
         </div>
 
-        {/* Phones: a round icon in the corner, the way the app places its
-            controls. Wider screens: a labelled pill beside the avatar. */}
-        <div className="absolute right-4 top-[max(16px,env(safe-area-inset-top))] z-10 sm:hidden">
+        {/* A quiet icon in the corner, the way the app places its controls.
+            Visitors rarely share someone else's page, so it shouldn't lead. */}
+        <div className="absolute right-4 top-[max(16px,env(safe-area-inset-top))] z-10 sm:right-5 sm:top-5">
           <ShareButton
             path={publicPagePath(profile.username)}
             title={`${profile.name} on ${site.displayName}`}
             iconOnly
-            className="cask-focus grid size-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition active:scale-[0.94]"
+            className="cask-focus grid size-10 place-items-center rounded-full bg-black/45 text-white backdrop-blur-md transition hover:bg-black/60 active:scale-[0.94]"
           />
         </div>
         <div className="relative px-5 pb-6 pt-[150px] sm:px-8 sm:pb-7 sm:pt-[150px]">
-          <div className="flex items-end justify-between gap-4">
-            <Avatar src={profile.avatarUrl} name={profile.name} size={88} className="shrink-0 ring-4 ring-[#0b0a09] sm:ring-[#0e0c0a]" />
-            <div className="hidden sm:block">
-              <ShareButton
-                path={publicPagePath(profile.username)}
-                title={`${profile.name} on ${site.displayName}`}
-                className="cask-focus inline-flex h-10 items-center gap-2 rounded-full bg-white/[0.08] px-4 text-meta font-bold text-white backdrop-blur transition hover:bg-white/[0.14] active:scale-[0.97]"
-              />
-            </div>
-          </div>
+          <Avatar src={profile.avatarUrl} name={profile.name} size={88} className="shrink-0 ring-4 ring-[#0b0a09] sm:ring-[#0e0c0a]" />
           <h1 className="display mt-3.5 break-words text-3xl leading-tight text-white sm:mt-4 sm:text-4xl">{profile.name}</h1>
           <p className="mt-0.5 text-body font-semibold text-white/45">@{profile.username}</p>
           {profile.bio ? <p className="mt-3 max-w-[520px] break-words text-body leading-6 text-white/75">{profile.bio}</p> : null}
