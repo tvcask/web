@@ -8,13 +8,16 @@ export function MediaRail({
   items,
   trackedTitleIds = [],
   returnTo,
-  seeAllHref
+  seeAllHref,
+  captionById
 }: {
   title: string;
   items: Title[];
   trackedTitleIds?: string[];
   returnTo?: string;
   seeAllHref?: string;
+  /** A line under each poster, keyed by title ID: why it's in this rail. */
+  captionById?: Record<string, string>;
 }) {
   if (items.length === 0) {
     return null;
@@ -38,10 +41,14 @@ export function MediaRail({
             ? `/app/titles/${item.id}?returnTo=${encodeURIComponent(returnTo)}`
             : `/app/titles/${item.id}`;
           const tracked = trackedTitleIds.includes(item.id);
+          const caption = captionById?.[item.id];
           return (
             <div key={item.id} className="relative w-[148px] shrink-0">
-              <Link href={href} className="block overflow-hidden rounded-[14px] lift">
-                <Poster src={item.posterUrl} title={item.title} className="rounded-[14px]" sizes="(max-width: 640px) 100px, 148px" />
+              <Link href={href} className="block lift" aria-label={caption ? `${item.title}, ${caption}` : undefined}>
+                <div className="overflow-hidden rounded-[14px]">
+                  <Poster src={item.posterUrl} title={item.title} className="rounded-[14px]" sizes="(max-width: 640px) 100px, 148px" />
+                </div>
+                {caption ? <p className="mt-2 truncate px-0.5 text-meta font-semibold text-white/50">{caption}</p> : null}
               </Link>
               <div className="absolute right-2.5 top-2.5">
                 <AddToLibraryButton titleId={item.id} title={item.title} tracked={tracked} />
