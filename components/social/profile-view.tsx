@@ -8,6 +8,7 @@ import { FollowButton } from "@/components/social/follow-button";
 import { ProfileMenu } from "@/components/social/profile-menu";
 import { ProfileHero } from "@/components/social/profile-hero";
 import { TitleRail } from "@/components/titles/title-rail";
+import { PeopleRail } from "@/components/people/people-rail";
 import { Poster } from "@/components/titles/poster";
 import { apiGet } from "@/lib/query/client";
 import { queryKeys } from "@/lib/query/keys";
@@ -114,6 +115,7 @@ export function ProfileView({ profile: initial, preview = false }: { profile: Us
         href={`${base}/library?type=movie&favorite=true`}
         returnTo={base}
       />
+      <PeopleRail title="Favorite people" people={profile.favoritePeople ?? []} returnTo={base} />
 
       {lists.length > 0 ? (
         <section>

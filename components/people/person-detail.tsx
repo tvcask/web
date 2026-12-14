@@ -6,7 +6,8 @@ import Link from "next/link";
 import { CreditGrid, type CreditCard } from "@/components/people/credit-grid";
 import { Poster } from "@/components/titles/poster";
 import { DetailDrawerTitle } from "@/components/ui/detail-drawer";
-import { getPerson, getPersonCredits, type CreditedTitle } from "@/lib/data";
+import { FavoritePersonButton } from "@/components/people/favorite-person-button";
+import { getFavoritePeople, getPerson, getPersonCredits, type CreditedTitle } from "@/lib/data";
 import { byYear, knownFor } from "@/lib/known-for";
 import { publicTitlePath } from "@/lib/public-urls";
 
@@ -36,7 +37,12 @@ function titleHref(id: string, title: string, mode: PersonDetailProps["mode"], r
 }
 
 export async function PersonDetail({ id, mode, character, titleId, returnTo }: PersonDetailProps) {
-  const [person, credits] = await Promise.all([getPerson(id), getPersonCredits(id)]);
+  // The public page has no session, and a failed lookup only hides the heart.
+  const [person, credits, favorites] = await Promise.all([
+    getPerson(id),
+    getPersonCredits(id),
+    mode === "app" ? getFavoritePeople().catch(() => null) : Promise.resolve(null)
+  ]);
   if (!person) {
     return <p className="p-8 text-white/55">Actor not found.</p>;
   }
@@ -76,11 +82,19 @@ export async function PersonDetail({ id, mode, character, titleId, returnTo }: P
             </div>
           )}
         </div>
-        <div className="min-w-0 pb-1">
+        <div className="min-w-0 flex-1 pb-1">
           <h1 className="display text-3xl leading-tight text-white">{person.name}</h1>
           {character ? <p className="mt-1 text-sm font-bold leading-5 text-[var(--accent-text)]">as {character}</p> : null}
           {facts ? <p className="mt-2 text-meta leading-5 text-white/50">{facts}</p> : null}
         </div>
+        {favorites ? (
+          <div className="pb-1">
+            <FavoritePersonButton
+              person={{ id: String(person.id), name: person.name, profileUrl: person.profileUrl }}
+              initial={favorites.some((p) => p.id === String(person.id))}
+            />
+          </div>
+        ) : null}
       </div>
 
       <div className="px-5 sm:px-8">

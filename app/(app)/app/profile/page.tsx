@@ -3,6 +3,7 @@ import { ArrowRight01Icon, PlusSignIcon, Settings01Icon, UserAdd01Icon, ViewIcon
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { TitleRail } from "@/components/titles/title-rail";
+import { PeopleRail } from "@/components/people/people-rail";
 import { ListCard } from "@/components/lists/list-card";
 import { ShareButton, type ShareBlocker } from "@/components/public-page/share-button";
 import { enablePublicPageAction } from "@/app/actions";
@@ -10,13 +11,13 @@ import { publicPagePath } from "@/lib/public-page-paths";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ProfileHero, heroActionClass, heroControlClass } from "@/components/social/profile-hero";
 import { Suspense } from "react";
-import { getBadges, getLibrary, getLibraryPage, getList, getLists, getSettings, getStats, type UserList, type UserListDetail } from "@/lib/data";
+import { getBadges, getFavoritePeople, getLibrary, getLibraryPage, getList, getLists, getSettings, getStats, type UserList, type UserListDetail } from "@/lib/data";
 import { duration } from "@/lib/dates";
 
 export default async function ProfilePage() {
   // One round of requests. Shows and movies are only counted here (the tiles),
   // so a one-row page is enough to read each total.
-  const [user, stats, badges, showsPage, moviesPage, favorites, lists, settings] = await Promise.all([
+  const [user, stats, badges, showsPage, moviesPage, favorites, lists, settings, favoritePeople] = await Promise.all([
     getCurrentUser(),
     getStats(),
     getBadges(),
@@ -24,7 +25,8 @@ export default async function ProfilePage() {
     getLibraryPage({ type: "movie", limit: 1 }),
     getLibrary({ favorite: true, limit: 40 }),
     getLists(),
-    getSettings()
+    getSettings(),
+    getFavoritePeople()
   ]);
 
   const shareBlocker: ShareBlocker | undefined = settings.privateProfile
@@ -144,6 +146,7 @@ export default async function ProfilePage() {
       {favMovies.length > 0 ? (
         <TitleRail returnTo="/app/profile" title="Favorite movies" heart href="/app/library?type=movie&favorite=true" items={favMovies.map((i) => i.title)} />
       ) : null}
+      <PeopleRail title="Favorite people" people={favoritePeople} returnTo="/app/profile" />
       {/* List cards need each list's posters, one request per list. Streamed,
           so they never hold up the rest of the profile. */}
       <Suspense fallback={<ListsSkeleton count={Math.min(lists.length, 6)} />}>
