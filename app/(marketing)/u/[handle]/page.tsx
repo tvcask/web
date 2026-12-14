@@ -7,7 +7,8 @@ import { PublicShell } from "@/components/public-page/public-shell";
 import { ShareButton } from "@/components/public-page/share-button";
 import { Poster } from "@/components/titles/poster";
 import { Avatar } from "@/components/ui/avatar";
-import { getPublicProfile, publicListPath, publicPagePath, socialLinks } from "@/lib/public-page";
+import { getPublicProfile, publicListPath, publicPagePath, socialLinks, type PublicPerson, type PublicTitle } from "@/lib/public-page";
+import { publicPersonPath, publicTitlePath } from "@/lib/public-urls";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ handle: string }> };
@@ -108,6 +109,10 @@ export default async function PublicProfilePage({ params }: Params) {
         </div>
       </section>
 
+      <FavoriteTitles title="Favorite shows" titles={profile.favoriteShows ?? []} />
+      <FavoriteTitles title="Favorite movies" titles={profile.favoriteMovies ?? []} />
+      <FavoritePeople people={profile.favoritePeople ?? []} />
+
       <section className="mt-10">
         <h2 className="display mb-4 text-xl text-white">Lists</h2>
         {profile.lists.length > 0 ? (
@@ -136,6 +141,55 @@ export default async function PublicProfilePage({ params }: Params) {
         )}
       </section>
     </PublicShell>
+  );
+}
+
+// Hidden sections come back empty, so an empty one simply isn't drawn.
+function FavoriteTitles({ title, titles }: { title: string; titles: PublicTitle[] }) {
+  if (titles.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2 className="display mb-4 text-xl text-white">{title}</h2>
+      {/* Phones bleed the row off the screen edge. Inside the desktop column it
+          fades out instead, so a cut poster reads as "scroll for more". */}
+      <div className="nos -mx-5 flex gap-3 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0 sm:pr-16 sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]">
+        {titles.map((t) => (
+          <Link
+            key={t.id}
+            href={publicTitlePath(t)}
+            className="cask-focus lift w-[104px] shrink-0 sm:w-[120px]"
+          >
+            <Poster src={t.posterUrl} title={t.title} sizes="120px" className="rounded-[12px]" />
+            <p className="mt-2 truncate text-meta font-bold text-white/75">{t.title}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FavoritePeople({ people }: { people: PublicPerson[] }) {
+  if (people.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2 className="display mb-4 text-xl text-white">Favorite people</h2>
+      <div className="nos -mx-5 flex gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+        {people.map((person) => (
+          <Link key={person.id} href={publicPersonPath(person)} className="cask-focus lift w-[84px] shrink-0 text-center">
+            <div className="relative mx-auto size-[72px] overflow-hidden rounded-full bg-white/[0.06] ring-1 ring-white/10">
+              {person.profileUrl ? (
+                <Image src={person.profileUrl} alt="" fill sizes="72px" className="object-cover" />
+              ) : (
+                <div className="grid h-full place-items-center text-lg font-extrabold text-white/45">
+                  {(person.name.trim()[0] ?? "?").toUpperCase()}
+                </div>
+              )}
+            </div>
+            <p className="mt-2 truncate text-xs font-bold text-white/80">{person.name}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 

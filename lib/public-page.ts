@@ -16,7 +16,15 @@ export type PublicOwner = {
 
 export type PublicListSummary = { id: string; name: string; itemCount: number; titles: PublicTitle[] };
 
-export type PublicProfile = PublicOwner & { lists: PublicListSummary[] };
+export type PublicPerson = { id: string; name: string; profileUrl?: string };
+
+// A hidden favourites section comes back empty, the same as one with nothing in it.
+export type PublicProfile = PublicOwner & {
+  lists: PublicListSummary[];
+  favoriteShows: PublicTitle[];
+  favoriteMovies: PublicTitle[];
+  favoritePeople: PublicPerson[];
+};
 
 export type PublicList = {
   id: string;

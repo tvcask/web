@@ -40,7 +40,7 @@ export function PublicPageToggle({
     <div className="surface mt-5 overflow-hidden rounded-[16px]">
       <ToggleRow
         label="Public page"
-        hint="Anyone with the link can see your name, bio, links and public lists. Never your history or stats."
+        hint="Anyone with the link can see your name, bio, links, public lists and favorites. Never your history or stats."
         checked={enabled}
         disabled={saving || !username}
         onToggle={toggle}

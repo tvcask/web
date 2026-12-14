@@ -6,6 +6,7 @@ import { TitleRail } from "@/components/titles/title-rail";
 import { PeopleRail } from "@/components/people/people-rail";
 import { ListCard } from "@/components/lists/list-card";
 import { ShareButton, type ShareBlocker } from "@/components/public-page/share-button";
+import { PublicSectionToggle } from "@/components/public-page/public-section-toggle";
 import { enablePublicPageAction } from "@/app/actions";
 import { publicPagePath } from "@/lib/public-page-paths";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -40,11 +41,13 @@ export default async function ProfilePage() {
       ? undefined
       : {
           title: "Turn on your public page?",
-          message: "Anyone with the link will be able to see your name, bio, links and public lists. Never your history or stats.",
+          message: "Anyone with the link will be able to see your name, bio, links, public lists and favorites. Never your history or stats.",
           confirmLabel: "Turn on and share",
           confirm: enablePublicPageAction
         };
 
+  // The eyes only mean something while the page is live.
+  const pageLive = settings.publicPage && !settings.privateProfile && Boolean(user?.username);
   const displayName = user?.name || user?.email?.split("@")[0] || "you";
   const favShows = favorites.filter((item) => item.title.type !== "movie");
   const favMovies = favorites.filter((item) => item.title.type === "movie");
@@ -141,12 +144,31 @@ export default async function ProfilePage() {
       </div>
 
       {favShows.length > 0 ? (
-        <TitleRail returnTo="/app/profile" title="Favorite shows" heart href="/app/library?type=show&favorite=true" items={favShows.map((i) => i.title)} />
+        <TitleRail
+          returnTo="/app/profile"
+          title="Favorite shows"
+          heart
+          href="/app/library?type=show&favorite=true"
+          items={favShows.map((i) => i.title)}
+          action={pageLive ? <PublicSectionToggle section="publicFavoriteShows" label="Favorite shows" initial={settings.publicFavoriteShows ?? true} /> : null}
+        />
       ) : null}
       {favMovies.length > 0 ? (
-        <TitleRail returnTo="/app/profile" title="Favorite movies" heart href="/app/library?type=movie&favorite=true" items={favMovies.map((i) => i.title)} />
+        <TitleRail
+          returnTo="/app/profile"
+          title="Favorite movies"
+          heart
+          href="/app/library?type=movie&favorite=true"
+          items={favMovies.map((i) => i.title)}
+          action={pageLive ? <PublicSectionToggle section="publicFavoriteMovies" label="Favorite movies" initial={settings.publicFavoriteMovies ?? true} /> : null}
+        />
       ) : null}
-      <PeopleRail title="Favorite people" people={favoritePeople} returnTo="/app/profile" />
+      <PeopleRail
+        title="Favorite people"
+        people={favoritePeople}
+        returnTo="/app/profile"
+        action={pageLive ? <PublicSectionToggle section="publicFavoritePeople" label="Favorite people" initial={settings.publicFavoritePeople ?? true} /> : null}
+      />
       {/* List cards need each list's posters, one request per list. Streamed,
           so they never hold up the rest of the profile. */}
       <Suspense fallback={<ListsSkeleton count={Math.min(lists.length, 6)} />}>

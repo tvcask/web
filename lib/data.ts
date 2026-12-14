@@ -50,6 +50,10 @@ export type Settings = {
   titlesInLanguage: boolean;
   privateProfile: boolean;
   publicPage: boolean;
+  // Each favourites section on the public page. On unless the owner hides it.
+  publicFavoriteShows: boolean;
+  publicFavoriteMovies: boolean;
+  publicFavoritePeople: boolean;
   followAlerts: boolean;
   newEpisodeAlerts: boolean;
   badgeAlerts: boolean;
