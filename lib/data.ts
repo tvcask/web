@@ -339,6 +339,24 @@ export async function getPerson(id: string): Promise<Person | null> {
   }
 }
 
+// Someone the user hearted on their page. Name and photo are copied at that
+// moment, so rails of favourites need no lookups.
+export type FavoritePerson = { id: string; name: string; profileUrl?: string };
+
+// An untracked title one of your favourite people is in, credited to whoever
+// has the biggest part.
+export type FavoritePeopleTitle = Title & { with: { id: string; name: string } };
+
+export async function getFavoritePeople(): Promise<FavoritePerson[]> {
+  const res = await api<{ items: FavoritePerson[] }>("/v1/me/people");
+  return res.items ?? [];
+}
+
+export async function getFavoritePeopleTitles(): Promise<FavoritePeopleTitle[]> {
+  const res = await api<{ items: FavoritePeopleTitle[] }>("/v1/me/people/titles");
+  return res.items ?? [];
+}
+
 export async function getPersonCredits(id: string): Promise<CreditedTitle[]> {
   try {
     const res = await api<{ items: CreditedTitle[] }>(

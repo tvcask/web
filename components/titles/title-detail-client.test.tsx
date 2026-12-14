@@ -2,9 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PersonDetail } from "@/components/people/person-detail";
-import { getPerson, getPersonCredits } from "@/lib/data";
+import { getFavoritePeople, getPerson, getPersonCredits } from "@/lib/data";
 
 vi.mock("@/lib/data", () => ({
+  getFavoritePeople: vi.fn(),
   getPerson: vi.fn(),
   getPersonCredits: vi.fn()
 }));
@@ -23,6 +24,25 @@ describe("PersonDetail", () => {
   beforeEach(() => {
     vi.mocked(getPerson).mockResolvedValue(person);
     vi.mocked(getPersonCredits).mockResolvedValue([credit]);
+    vi.mocked(getFavoritePeople).mockResolvedValue([]);
+  });
+
+  it("shows the heart in the app, pressed when they're already a favourite", async () => {
+    vi.mocked(getFavoritePeople).mockResolvedValue([{ id: "42", name: "Actor Name" }]);
+    render(await PersonDetail({ id: "42", mode: "app" }));
+
+    expect(screen.getByRole("button", { name: "Remove Actor Name from favorites" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("hides the heart on the public page and when favourites can't load", async () => {
+    const { unmount } = render(await PersonDetail({ id: "42", mode: "public" }));
+    expect(screen.queryByRole("button", { name: /favorites/ })).not.toBeInTheDocument();
+    unmount();
+
+    vi.mocked(getFavoritePeople).mockRejectedValue(new Error("down"));
+    render(await PersonDetail({ id: "42", mode: "app" }));
+    expect(screen.getByRole("heading", { name: "Actor Name" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /favorites/ })).not.toBeInTheDocument();
   });
 
   it("renders biography and URL-backed app filmography links", async () => {

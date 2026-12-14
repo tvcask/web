@@ -2,7 +2,7 @@
 // Client components may import its *types*, never a value from it, or the
 // server client follows the import into the browser bundle.
 import { api, ApiError } from "@/lib/api";
-import type { BadgesResult, LibraryPage, Stats } from "@/lib/data";
+import type { BadgesResult, FavoritePerson, LibraryPage, Stats } from "@/lib/data";
 
 // Mirrors the API's userCard: the only shape another user is ever returned in.
 // It deliberately has no email, because models.User is never serialized.
@@ -55,6 +55,7 @@ export type UserProfile = UserCard & {
   movies?: ProfileTitle[];
   favoriteShows?: ProfileTitle[];
   favoriteMovies?: ProfileTitle[];
+  favoritePeople?: FavoritePerson[];
   lists?: ProfileListSummary[];
 };
 

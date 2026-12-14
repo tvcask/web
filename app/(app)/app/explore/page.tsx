@@ -5,7 +5,7 @@ import { Poster } from "@/components/titles/poster";
 import { SearchBox } from "@/components/titles/search-box";
 import { FeedList } from "@/components/social/feed-list";
 import { FeaturedCarousel, FriendsRail, GenreChips, pickFeatured, SectionHeader } from "@/components/titles/explore-sections";
-import { getDiscover, getTrackedIds, searchTitles, type DiscoverSection } from "@/lib/data";
+import { getDiscover, getFavoritePeopleTitles, getTrackedIds, searchTitles, type DiscoverSection, type FavoritePeopleTitle } from "@/lib/data";
 import { getFeed, type FeedItem } from "@/lib/social";
 
 // Discover returns the big rails first (trending, popular), then genre and
@@ -29,11 +29,13 @@ export default async function ExplorePage({
 
   // Only the mode being rendered pays for its data. A search fetches neither
   // the rails nor the feed. ?tab=feed is the full feed behind "From friends".
-  const [results, sections, trackedTitleIds, feed] = await Promise.all([
+  const [results, sections, trackedTitleIds, feed, peopleTitles] = await Promise.all([
     query ? searchTitles(query) : Promise.resolve([]),
     query || following ? Promise.resolve([]) : getDiscover(),
     getTrackedIds(),
-    query ? Promise.resolve({ items: [] }) : getFeed()
+    query ? Promise.resolve({ items: [] }) : getFeed(),
+    // A failure here only hides one rail, so it doesn't take Explore down.
+    query || following ? Promise.resolve([]) : getFavoritePeopleTitles().catch(() => [])
   ]);
 
   return (
@@ -88,7 +90,7 @@ export default async function ExplorePage({
           {following ? (
             <FeedList initial={feed} trackedTitleIds={trackedTitleIds} />
           ) : sections.some((section) => section.items.length > 0) ? (
-            <DiscoverBody sections={sections} feed={feed.items} trackedTitleIds={trackedTitleIds} />
+            <DiscoverBody sections={sections} feed={feed.items} peopleTitles={peopleTitles} trackedTitleIds={trackedTitleIds} />
           ) : (
             <div className="surface rounded-[16px] p-8 text-center">
               <p className="display text-lg text-white">Nothing to explore right now.</p>
@@ -106,10 +108,12 @@ export default async function ExplorePage({
 function DiscoverBody({
   sections: all,
   feed,
+  peopleTitles,
   trackedTitleIds
 }: {
   sections: DiscoverSection[];
   feed: FeedItem[];
+  peopleTitles: FavoritePeopleTitle[];
   trackedTitleIds: string[];
 }) {
   const sections = all.filter((section) => section.items.length > 0);
@@ -135,6 +139,7 @@ function DiscoverBody({
       </div>
       {rails.slice(0, 1).map(rail)}
       <FriendsRail items={feed} />
+      <MediaRail title="With people you love" items={peopleTitles} trackedTitleIds={trackedTitleIds} returnTo="/app/explore" />
       {rails.slice(1).map(rail)}
     </div>
   );
