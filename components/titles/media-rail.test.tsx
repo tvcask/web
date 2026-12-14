@@ -12,22 +12,29 @@ const items = [
 ] as unknown as Title[];
 
 describe("MediaRail", () => {
-  it("says who each title is with, inside the same link", () => {
-    render(
+  it("shows who each title is with, face and name, inside the same link", () => {
+    const { container } = render(
       <MediaRail
         title="With people you love"
         items={items}
         returnTo="/app/explore"
-        captionById={{ "tmdb-tv-1": "with Kang Hoon", "tmdb-tv-2": "with Jung Hae-in" }}
+        personById={{
+          "tmdb-tv-1": { name: "Kang Hoon", profileUrl: "https://image.tmdb.org/t/p/w185/kang.jpg" },
+          "tmdb-tv-2": { name: "Jung Hae-in" }
+        }}
       />
     );
     const link = screen.getByRole("link", { name: "Happy Anding, with Kang Hoon" });
-    expect(link.textContent).toContain("with Kang Hoon");
-    expect(screen.getByText("with Jung Hae-in")).toBeTruthy();
+    expect(link.textContent).toContain("Kang Hoon");
+    expect(link.querySelector("img")?.getAttribute("src")).toBe("https://image.tmdb.org/t/p/w92/kang.jpg");
+    // No photo: their initial, the way friends without one look.
+    const other = screen.getByRole("link", { name: "Gill, with Jung Hae-in" });
+    expect(other.textContent).toContain("J");
+    expect(container.querySelectorAll("img[src$='kang.jpg']").length).toBe(1);
   });
 
-  it("renders no caption when none is given", () => {
+  it("renders no person line when none is given", () => {
     render(<MediaRail title="Trending" items={items} />);
-    expect(screen.queryByText(/^with /)).toBeNull();
+    expect(screen.queryByText("Kang Hoon")).toBeNull();
   });
 });
