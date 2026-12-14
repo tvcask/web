@@ -349,7 +349,7 @@ export type FavoritePerson = { id: string; name: string; profileUrl?: string };
 
 // An untracked title one of your favourite people is in, credited to whoever
 // has the biggest part.
-export type FavoritePeopleTitle = Title & { with: { id: string; name: string } };
+export type FavoritePeopleTitle = Title & { with: { id: string; name: string; profileUrl?: string } };
 
 export async function getFavoritePeople(): Promise<FavoritePerson[]> {
   const res = await api<{ items: FavoritePerson[] }>("/v1/me/people");
