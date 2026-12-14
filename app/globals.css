@@ -131,6 +131,11 @@ button:disabled {
 .nos::-webkit-scrollbar {
   display: none;
 }
+/* A scrolling row clips anything that leaves it, so .lift items lost their top
+   3px on hover. Room for the lift, given once here rather than in every rail. */
+.nos:has(.lift) {
+  padding-top: 4px;
+}
 
 /* Previous/next episode changes reuse the open drawer. A short opacity-only
    transition makes the content change legible without delaying navigation. */
