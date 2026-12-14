@@ -144,7 +144,7 @@ function DiscoverBody({
         items={peopleTitles}
         trackedTitleIds={trackedTitleIds}
         returnTo="/app/explore"
-        captionById={Object.fromEntries(peopleTitles.map((t) => [t.id, `with ${t.with.name}`]))}
+        personById={Object.fromEntries(peopleTitles.map((t) => [t.id, t.with]))}
       />
       {rails.slice(1).map(rail)}
     </div>
