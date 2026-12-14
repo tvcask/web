@@ -13,7 +13,8 @@ export function TitleRail({
   heart = false,
   count,
   href,
-  returnTo
+  returnTo,
+  action
 }: {
   title: string;
   items: RailTitle[];
@@ -22,6 +23,8 @@ export function TitleRail({
   href?: string;
   /** Where the title pages send people back to. */
   returnTo: string;
+  /** A control at the end of the heading, like the public page eye. */
+  action?: React.ReactNode;
 }) {
   if (items.length === 0) {
     return null;
@@ -44,11 +47,14 @@ export function TitleRail({
             {count.toLocaleString()}
           </span>
         ) : null}
-        {href ? (
-          <Link href={href} className="ml-auto text-white/40 transition hover:text-white" aria-label={`All ${title}`}>
-            <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
-          </Link>
-        ) : null}
+        <div className="ml-auto flex items-center gap-1">
+          {action}
+          {href ? (
+            <Link href={href} className="text-white/40 transition hover:text-white" aria-label={`All ${title}`}>
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-5" />
+            </Link>
+          ) : null}
+        </div>
       </div>
       <div className="nos flex gap-3 overflow-x-auto pb-1">
         {items.map((item) => (

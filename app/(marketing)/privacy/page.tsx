@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalList, LegalPage, LegalSection, LEGAL_CONTACT } from "@/components/marketing/legal";
 
-const UPDATED = "October 31, 2026";
+const UPDATED = "December 14, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | tvcask",
@@ -110,8 +110,9 @@ export default function PrivacyPage() {
         <p>
           <b className="text-white/80">Anyone with a link.</b> If you turn on your public page, which is off by default,
           anyone with the link can see your name, username, avatar, bio, links, and public lists, including each
-          list&rsquo;s name, description, and titles, without an account. They cannot see your email address, watch
-          history, library, stats, badges, or followers. We ask search engines not to index these pages.
+          list&rsquo;s name, description, and titles, without an account. They can also see your favorite shows, movies,
+          and people, unless you hide a section from your profile. They cannot see your email address, watch history,
+          the rest of your library, stats, badges, or followers. We ask search engines not to index these pages.
         </p>
         <p>You control this:</p>
         <LegalList

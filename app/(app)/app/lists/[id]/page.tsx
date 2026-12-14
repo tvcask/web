@@ -88,7 +88,7 @@ export default async function ListPage({
                     hrefLabel: "Privacy settings"
                   } : !list.isPublic || !settings.publicPage ? {
                     title: "Share this list?",
-                    message: `${list.isPublic ? "This turns on your public page." : "This makes the list public and turns on your public page."} Anyone with the link will see this list, plus your name, bio, links and other public lists. Never your history or stats.`,
+                    message: `${list.isPublic ? "This turns on your public page." : "This makes the list public and turns on your public page."} Anyone with the link will see this list, plus your name, bio, links, favorites and other public lists. Never your history or stats.`,
                     confirmLabel: "Make public and share",
                     confirm: publishListAction.bind(null, list.id, list.isPublic)
                   } : undefined}
