@@ -173,19 +173,21 @@ function FavoritePeople({ people }: { people: PublicPerson[] }) {
   return (
     <section className="mt-10">
       <h2 className="display mb-4 text-xl text-white">Favorite people</h2>
-      <div className="nos -mx-5 flex gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+      {/* Portraits carry the same weight as the poster rows above on desktop, and
+          the column is exactly a portrait wide so the first one sits on the page edge. */}
+      <div className="nos -mx-5 flex gap-4 overflow-x-auto px-5 pb-1 sm:mx-0 sm:gap-6 sm:px-0 sm:pr-16 sm:[mask-image:linear-gradient(to_right,black_88%,transparent)]">
         {people.map((person) => (
-          <Link key={person.id} href={publicPersonPath(person)} className="cask-focus lift w-[84px] shrink-0 text-center">
-            <div className="relative mx-auto size-[72px] overflow-hidden rounded-full bg-white/[0.06] ring-1 ring-white/10">
+          <Link key={person.id} href={publicPersonPath(person)} className="cask-focus lift w-[84px] shrink-0 text-center sm:w-[112px]">
+            <div className="relative mx-auto size-[72px] overflow-hidden rounded-full bg-white/[0.06] ring-1 ring-white/10 sm:size-[112px]">
               {person.profileUrl ? (
-                <Image src={person.profileUrl} alt="" fill sizes="72px" className="object-cover" />
+                <Image src={person.profileUrl} alt="" fill sizes="(min-width: 640px) 112px, 72px" className="object-cover" />
               ) : (
                 <div className="grid h-full place-items-center text-lg font-extrabold text-white/45">
                   {(person.name.trim()[0] ?? "?").toUpperCase()}
                 </div>
               )}
             </div>
-            <p className="mt-2 truncate text-xs font-bold text-white/80">{person.name}</p>
+            <p className="mt-2 truncate text-xs font-bold text-white/80 sm:mt-2.5 sm:text-meta">{person.name}</p>
           </Link>
         ))}
       </div>
